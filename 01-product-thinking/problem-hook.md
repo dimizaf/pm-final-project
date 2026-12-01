@@ -14,25 +14,25 @@ _I chose StreamLine Spotlight (B2C): the scenario gives a clear brief to pivot t
 
 _The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
 
-> If we do nothing for 12 months, StreamLine's engagement stays plateaued while the 15,000-title catalog keeps reinforcing its image as a warehouse of mid-tier content. Quality-focused customers move to competitors, satisfaction declines, and a weaker brand makes it harder to attract new enterprise clients. We end up competing on volume, which is the position we are already seen as weak in.
+> If we do nothing for 12 months, StreamLine keeps growing a 15,000-title catalog that users experience as a "warehouse" rather than a place to find something good. The only lapsed subscriber in our research (UXR-04) cancelled for exactly this reason: "volume went up, quality of my evenings went down", while a competitor's two hand-picked films a week get watched in full. Engagement stays plateaued, quality-focused customers follow that subscriber to curated competitors, and we compete on volume, the position where we are weakest.
 
 ## 3. The moment of misery
 
 _The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
 
-> The user who values quality over volume opens StreamLine and sees a 15,000-title catalog with nothing signalling which titles are worth their time. Because the platform is seen as a warehouse of mid-tier content, they are forced to look for quality elsewhere, with competitors that are perceived to offer it.
+> A user opens StreamLine to pick something for tonight and faces thousands of titles with nothing signalling what is worth their time. One heavy viewer scrolls for ~20 minutes, watches nothing and goes back to a DVD (UXR-01). Other interviewees and 3 of 6 focus-group participants are anxious about choice and ask for someone to "just tell me what's good tonight" (UXR-09, 10, 12). Search and recommendations cannot help: "slow quiet French drama" returns a Fast & Furious film (UXR-07, BUG-1080), and "Because you watched" repeats one franchise (UXR-02, BUG-1091). Users fall back on a DVD, a friend's tip or a competitor's curated picks.
 
 ## 4. Problem hook
 
 _One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
 
-> We must stop the loss of quality-focused customers to competitors and restart engagement by addressing the fact that these users see 15,000 titles as a warehouse of mid-tier content, not a place to find quality.
+> StreamLine gives viewers thousands of titles but no way to tell which are worth their evening, so some give up choosing and look elsewhere for quality; with engagement already flat, every month this goes unaddressed risks pushing quality-focused viewers to curated competitors and cementing our "warehouse" reputation.
 
 ## 5. Value proposition
 
 _Who it's for, the new value, and why it's urgent to launch now._
 
-> For **customers who value quality over volume**, we will **curate the catalog so quality is easy to find** because **engagement has plateaued and every month the mid-tier perception stays, competitors gain these customers and our brand weakens with them**.
+> For **customers who value quality over volume and feel overwhelmed choosing what to watch**, we will **curate the catalog so a good pick is obvious in seconds instead of minutes of scrolling** because **engagement has plateaued and every month the "warehouse" perception stays, curated competitors win these customers and our brand weakens with them**.
 
 ## 6. Cold-read self-review
 
@@ -40,9 +40,9 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | Yes. Engagement is flat, and the risks (losing clients to competitors, lower satisfaction, weaker appeal to new enterprises) hit retention, revenue and growth at once. Doing nothing is not neutral. |
-| Is the moment of misery systemic, or just an edge case? | Systemic. It comes from the catalog's positioning (15,000 titles seen as mid-tier), so it affects every quality-focused customer, not a few. The size of that segment still needs to be measured. |
-| Does the value proposition actually remove the obstacle? | It targets the cause (volume over quality) rather than a symptom. Curation only works if customers believe the picks are good, which has to be tested. |
+| Is the business risk high-stakes enough to justify a new initiative? | Partly proven. Churn evidence is a single data point, so segment size and churn impact still need quantifying (Module 3). The link between weak curation and lost customers is direct, and flat engagement supports urgency. |
+| Is the moment of misery systemic, or just an edge case? | Likely systemic. It appears across independent sources (several interviews and 3 of 6 in the focus group), but these are small-sample research signals with no severity rating, and prevalence is unmeasured. |
+| Does the value proposition actually remove the obstacle? | It targets choice overload and the lack of curation, not the loudest signal: cross-device sync (BUG-1058 Critical, 340+ tickets; BUG-1061 High). Sync causes real drop-off but is a platform-reliability problem with its own owner, outside Spotlight scope. Curation only works if users trust the picks, which must be tested. |
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 
