@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD · Spotlight Curated Rail</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 16px 60px; font-family: system-ui, -apple-system, sans-serif; color: #e8edf7;
+         background: linear-gradient(160deg, #0d1a33 0%, #0a1226 60%, #0b1020 100%); min-height: 100vh; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .lead { color: #aeb9d1; font-size: 13px; margin: 0 0 22px; }
+  .card { background: rgba(255,255,255,0.04); border: 1px solid #22304f; border-left: 4px solid var(--c);
+          border-radius: 14px; padding: 22px 28px; margin-bottom: 18px; }
+  .pill { display: inline-block; background: var(--c); color: #0a1226; font-size: 11px; font-weight: 700;
+          padding: 4px 12px; border-radius: 999px; margin-right: 10px; }
+  h2 { display: inline; font-size: 19px; margin: 0; }
+  h3 { font-size: 13px; color: var(--c); text-transform: uppercase; letter-spacing: .05em; margin: 20px 0 8px; }
+  p, li { font-size: 13.5px; line-height: 1.55; color: #d5dcec; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .box { background: #0d1425; border: 1px solid #22304f; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
+  .box b { display: block; font-size: 12px; color: #9fb0d0; margin-bottom: 4px; }
+  .quote { border-left: 3px solid var(--c); background: #0d1425; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13.5px; font-style: italic; color: #d5dcec; }
+  .stories .box { margin-bottom: 10px; }
+  .moscow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .col { background: #0d1425; border: 1px solid #22304f; border-top: 3px solid var(--k); border-radius: 10px; padding: 12px; }
+  .col h4 { margin: 0 0 8px; color: var(--k); font-size: 13px; }
+  .col li { font-size: 12px; }
+  .col ul { padding-left: 16px; }
+  .tbd { color: #f5c542; }
+  @media (max-width: 800px) { .grid, .moscow { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PRD: Spotlight Curated Rail</h1>
+  <p class="lead">Author: [your name] · Status: Draft · Target: 3-week sprint (2 engineers + 1 designer), then a pilot readout</p>
+
+  <section class="card" style="--c:#6ea0ff">
+    <span class="pill">Step 1 · Vision</span><h2>The Big Picture</h2>
+
+    <h3>Vision</h3>
+    <p>Eliminate choice paralysis: replace "scroll for 20 minutes and give up" with a short, trusted set of hand-picked titles a viewer can play in one tap.</p>
+
+    <h3>Press release</h3>
+    <div class="quote">"StreamLine launches Spotlight: a homepage rail where our editors pick what's worth your evening." StreamLine has thousands of titles but nothing signalling which are worth watching. Spotlight puts a small, hand-picked rail at the top of the homepage that bypasses the algorithm, so a viewer picking something for tonight can start playing in one tap instead of scrolling for 20 minutes and falling back to a DVD (UXR-01).</div>
+
+    <div class="grid">
+      <div class="box"><b>Persona</b>A heavy viewer who opens StreamLine to pick something for tonight (UXR-01), who wants something genuinely worth their evening quickly.</div>
+      <div class="box"><b>Moment of misery</b>Thousands of titles with nothing signalling what is worth watching; they scroll ~20 minutes and give up (UXR-01). 3 of 6 focus-group participants report anxiety about choice (UXR-09, 10, 12).</div>
+    </div>
+    <p style="margin-top:12px;font-size:12px;color:#9fb0d0">Evidence limits: small research sample, and the funnel does not isolate choice overload as the cause (41% of browsers play, 29/71).</p>
+
+    <h3>Success metrics</h3>
+    <div class="grid">
+      <div class="box"><b>Primary</b>Homepage-to-play conversion: % of homepage visitors who start playing a title. Baseline 29%; target <span class="tbd">[X%, to be set]</span>.</div>
+      <div class="box"><b>Guardrails (must not drop)</b>Power User sessions (4.8/week) and monthly LTV ($14.20); mobile DAU (1.49M).</div>
+      <div class="box"><b>Supporting</b>Month 1 retention: Spotlight cohorts 74-79% vs Full-Library 63-68% (correlational).</div>
+      <div class="box"><b>Decision window</b>Go/no-go after one full cohort reaches Month 1. Threshold set before launch by the owner.</div>
+    </div>
+  </section>
+
+  <section class="card" style="--c:#5bc8f0">
+    <span class="pill">Step 2 · Details</span><h2>The Details</h2>
+
+    <h3>User stories</h3>
+    <div class="stories">
+      <div class="box"><b>Overwhelmed browser</b>Given a viewer opens the homepage to choose something for tonight; when the page loads; then the Spotlight rail is visible at the top without scrolling, showing hand-picked titles.</div>
+      <div class="box"><b>One-tap play</b>Given the viewer sees a Spotlight title they like; when they tap its tile; then playback starts, with no intermediate screen.</div>
+      <div class="box"><b>Power User</b>Given a Power User who browses their usual rows; when the homepage loads; then all existing rows are present and unchanged below the rail.</div>
+    </div>
+
+    <h3>Screens</h3>
+    <div class="grid">
+      <div class="box"><b>1 · Home</b>Spotlight rail at the top (heading "Spotlight · picked for tonight", horizontally scrollable tiles), followed by the existing rows unchanged.</div>
+      <div class="box"><b>2 · Play</b>Playback starts from a tile tap, with a way back to Home. Prototype: <code>04-roadmap/prototype/index.html</code> (placeholder titles).</div>
+    </div>
+
+    <h3>Scope for this sprint (MoSCoW)</h3>
+    <div class="moscow">
+      <div class="col" style="--k:#7ee0a0"><h4>Must</h4><ul>
+        <li>Rail in a top homepage position, web and mobile</li><li>Editor-chosen titles, no algorithmic ranking</li>
+        <li>One tap from tile to play</li><li>Homepage-to-play tracking split by rail vs non-rail plays</li><li>Existing rows unchanged</li></ul></div>
+      <div class="col" style="--k:#5bc8f0"><h4>Should</h4><ul>
+        <li>"Picked for tonight" label</li><li>A3 Hidden Gem badge</li><li>Simple way for editors to refresh picks</li></ul></div>
+      <div class="col" style="--k:#f5c542"><h4>Could (NEXT)</h4><ul>
+        <li>A2 "Why You'll Love This" line (needs AI copy)</li><li>Holdout group / A/B split to measure lift</li></ul></div>
+      <div class="col" style="--k:#ff7a7a"><h4>Won't</h4><ul>
+        <li>Personalized ordering (A5)</li><li>Mood filter (A4)</li><li>Curator profiles (A7)</li><li>Digest email (A6)</li></ul></div>
+    </div>
+
+    <h3>Technical constraints</h3>
+    <ul>
+      <li>The rail's titles are an editorial list, not generated by the recommendation algorithm.</li>
+      <li>The rail must be additive: no existing row is removed, reordered or slowed.</li>
+      <li>Events must distinguish plays that start from the rail from plays that start elsewhere on the homepage.</li>
+    </ul>
+
+    <h3>Open items</h3>
+    <ul class="tbd"><li>Number of titles in the rail</li><li>Who curates, and how often picks refresh</li><li>Target X% for the primary metric</li></ul>
+  </section>
+
+  <section class="card" style="--c:#f5c542">
+    <span class="pill">Step 3 · Logistics</span><h2>The Logistics</h2>
+
+    <h3>Features out</h3>
+    <ul>
+      <li>No personalization, mood or filter controls, curator profiles, email, watch party or offline download (A4-A10).</li>
+      <li>No fixes for cross-device sync (BUG-1058, BUG-1061) or search relevance (BUG-1080). Real friction, but other owners.</li>
+    </ul>
+
+    <h3>Edge cases</h3>
+    <ul>
+      <li><b>Unavailable title:</b> removed from the rail rather than shown broken. If fewer than 3 remain, hide the whole rail so the homepage never shows a near-empty Spotlight. <span class="tbd">(Proposed; owner can change the threshold.)</span></li>
+      <li><b>Empty or stale rail:</b> if the editors haven't refreshed within the agreed cadence, keep the last picks and alert the editors; never show a blank section. If the picks are empty, hide the rail. <span class="tbd">(Proposed.)</span></li>
+      <li><b>Already-watched titles:</b> hide titles the viewer has already finished, so the rail only offers something new for tonight. <span class="tbd">(Proposed.)</span></li>
+      <li><b>Quality trust:</b> curation only works if viewers trust the picks. This is the main assumption to test.</li>
+    </ul>
+
+    <h3>Decision log</h3>
+    <ul>
+      <li>Curated by editors rather than personalized: fastest to ship, and avoids the weak recommendations (BUG-1091).</li>
+      <li>Rail on the homepage rather than a new screen: it targets homepage-to-play directly.</li>
+      <li>Not building A8, A9 or A10: Sales/Engineering asks that don't touch the friction.</li>
+    </ul>
+
+    <h3>Evals</h3>
+    <div class="grid">
+      <div class="box"><b>Primary</b>Homepage-to-play vs the 29% baseline, rail vs non-rail plays; target <span class="tbd">[X%]</span>.</div>
+      <div class="box"><b>Guardrails</b>Power User sessions/week, LTV and mobile DAU show no drop during the pilot.</div>
+      <div class="box"><b>Trust check</b>Share of rail plays reaching 30+ minutes (only 38% of starters do today). Target <span class="tbd">[to be set]</span>.</div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

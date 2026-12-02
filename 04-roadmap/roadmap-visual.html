@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight · Roadmap</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 16px 60px; font-family: system-ui, -apple-system, sans-serif; color: #e8edf7;
+         background: linear-gradient(160deg, #0d1a33 0%, #0a1226 60%, #0b1020 100%); min-height: 100vh; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .lead { color: #c8d1e4; font-size: 14px; margin: 0 0 18px; }
+  .card { background: rgba(255,255,255,0.04); border: 1px solid #22304f; border-left: 4px solid var(--c);
+          border-radius: 14px; padding: 22px 28px; margin-bottom: 18px; }
+  .pill { display: inline-block; background: var(--c); color: #0a1226; font-size: 11px; font-weight: 700;
+          padding: 4px 12px; border-radius: 999px; margin-right: 10px; }
+  h2 { display: inline; font-size: 19px; margin: 0; }
+  .sub { color: #aeb9d1; font-size: 13px; margin: 12px 0 16px; }
+  .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .path { border: 1px solid #2a3a5e; border-radius: 10px; padding: 16px; text-align: center; background: #121c33; }
+  .path.on { background: #1f3358; border-color: #6ea0ff; }
+  .path b { font-size: 14px; display: block; margin-bottom: 6px; }
+  .path small { color: #aeb9d1; font-size: 11px; }
+  .anchors { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field label { font-size: 13px; font-weight: 700; display: block; margin-bottom: 6px; }
+  .field label small { color: #8d9ab5; font-weight: 400; }
+  .box { background: #0d1425; border: 1px solid #22304f; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.45; min-height: 46px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; color: #9fb0d0; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid #22304f; }
+  td { padding: 10px; border-bottom: 1px solid #1a2744; vertical-align: top; }
+  .tag { padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .Quick { background: #1f6f4a; } .Major { background: #8a5a14; } .Fill { background: #3a4f8c; } .Time { background: #8c3a3a; }
+  .dec { font-weight: 700; font-size: 11px; }
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .col { background: #0d1425; border: 1px solid #22304f; border-top: 3px solid var(--c); border-radius: 10px; padding: 14px; }
+  .col h3 { margin: 0 0 4px; font-size: 14px; color: var(--c); }
+  .col .when { font-size: 11px; color: #8d9ab5; margin-bottom: 10px; }
+  .item { background: #162240; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; font-size: 12.5px; }
+  .item small { display: block; color: #9fb0d0; margin-top: 3px; font-size: 11px; }
+  @media (max-width: 800px) { .cols, .anchors, .paths { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="lead">Feature Roadmap · Module 4 · StreamLine Spotlight</p>
+
+  <section class="card" style="--c:#6ea0ff">
+    <span class="pill">Step 1 · Path</span><h2>Your project path</h2>
+    <p class="sub">Scenario committed to in Modules 1 to 3.</p>
+    <div class="paths">
+      <div class="path on"><b>StreamLine · B2C</b><small>streaming · 2 eng + 1 designer · 3-week sprint</small></div>
+      <div class="path"><b>RouteLogic · B2B</b><small>logistics · +1 CS lead · 4-week pilot, 3 accounts</small></div>
+    </div>
+  </section>
+
+  <section class="card" style="--c:#5bc8f0">
+    <span class="pill">Step 2 · Anchors</span><h2>Strategic anchors (your scoring North Star)</h2>
+    <p class="sub">If a feature doesn't move the primary metric, its Value can't be a 5.</p>
+    <div class="anchors">
+      <div class="field"><label>Persona <small>(M2)</small></label><div class="box">A heavy viewer who opens StreamLine to pick something for tonight (UXR-01), who wants something genuinely worth their evening quickly.</div></div>
+      <div class="field"><label>Primary success metric <small>(M3)</small></label><div class="box">Homepage-to-play conversion (% of homepage visitors who start playing a title). Baseline 29%, target [X%, to be set].</div></div>
+      <div class="field"><label>Moment of misery <small>(M2)</small></label><div class="box">Thousands of titles with nothing signalling what is worth their time, so they scroll ~20 minutes, watch nothing and give up (UXR-01; UXR-09, 10, 12).</div></div>
+      <div class="field"><label>Guardrail metric <small>(M3)</small></label><div class="box">Power User sessions (4.8/week) and $14.20 LTV; mobile DAU (1.49M).</div></div>
+    </div>
+  </section>
+
+  <section class="card" style="--c:#f5c542">
+    <span class="pill">Step 3 · Score</span><h2>Score the backlog</h2>
+    <p class="sub">Value 5 = directly moves homepage-to-play. Effort 1 = days, 5 = months.</p>
+    <table>
+      <tr><th>Feature</th><th>Value</th><th>Effort</th><th>Quadrant</th><th>Decision</th><th>Rationale</th></tr>
+      <tr><td>A1 Spotlight Curated Rail</td><td>5</td><td>1</td><td><span class="tag Quick">Quick Win</span></td><td class="dec">NOW</td><td>A hand-picked rail puts a good pick in front of the viewer who scrolls for 20 minutes.</td></tr>
+      <tr><td>A2 'Why You'll Love This' Label</td><td>4</td><td>2</td><td><span class="tag Quick">Quick Win</span></td><td class="dec">NEXT</td><td>Relieves choice anxiety, but needs AI copy: risky for 2 engineers in 3 weeks.</td></tr>
+      <tr><td>A3 Hidden Gem Badge</td><td>3</td><td>1</td><td><span class="tag Quick">Quick Win</span></td><td class="dec">NOW</td><td>Cheap quality signal, but low viewcount isn't proof of taste fit.</td></tr>
+      <tr><td>A4 Mood-Based Entry Point</td><td>3</td><td>3</td><td><span class="tag Fill">Fill-In</span></td><td class="dec">LATER</td><td>Adds a step before playback, risking the metric.</td></tr>
+      <tr><td>A5 Personalized Spotlight Queue</td><td>4</td><td>4</td><td><span class="tag Major">Major Project</span></td><td class="dec">LATER</td><td>High value but heavy; recommendations already weak (BUG-1091).</td></tr>
+      <tr><td>A6 Spotlight Digest Email</td><td>2</td><td>2</td><td><span class="tag Fill">Fill-In</span></td><td class="dec">LATER</td><td>Works outside the homepage, barely moves the metric.</td></tr>
+      <tr><td>A7 Curator Profiles</td><td>2</td><td>3</td><td><span class="tag Fill">Fill-In</span></td><td class="dec">LATER</td><td>One interview of support; persona wants a pick, not a follow.</td></tr>
+      <tr><td>A8 Watch Party (Spotlight)</td><td>1</td><td>5</td><td><span class="tag Time">Time Sinker</span></td><td class="dec">CUT</td><td>Sales ask, no link to choosing what to watch.</td></tr>
+      <tr><td>A9 Advanced Filter Engine</td><td>2</td><td>4</td><td><span class="tag Time">Time Sinker</span></td><td class="dec">CUT</td><td>Adds viewer effort instead of removing it.</td></tr>
+      <tr><td>A10 Offline Download (Spotlight)</td><td>1</td><td>4</td><td><span class="tag Time">Time Sinker</span></td><td class="dec">CUT</td><td>Sales ask, unrelated to the friction.</td></tr>
+    </table>
+  </section>
+
+  <section class="card" style="--c:#7ee0a0">
+    <span class="pill">Step 4 · Roadmap</span><h2>Roadmap</h2>
+    <p class="sub">Team: 2 engineers + 1 designer.</p>
+    <div class="cols">
+      <div class="col" style="--c:#7ee0a0"><h3>NOW</h3><div class="when">3-week sprint</div>
+        <div class="item">A1 Spotlight Curated Rail</div><div class="item">A3 Hidden Gem Badge</div></div>
+      <div class="col" style="--c:#5bc8f0"><h3>NEXT</h3><div class="when">following 1-2 sprints</div>
+        <div class="item">A2 'Why You'll Love This' Label</div></div>
+      <div class="col" style="--c:#f5c542"><h3>LATER</h3><div class="when">backlog</div>
+        <div class="item">A5 Personalized Spotlight Queue</div><div class="item">A4 Mood-Based Entry Point</div>
+        <div class="item">A6 Spotlight Digest Email</div><div class="item">A7 Curator Profiles</div></div>
+      <div class="col" style="--c:#ff7a7a"><h3>✂ CUT LIST</h3><div class="when">not doing</div>
+        <div class="item">A8 Watch Party<small>Sales ask, no link to choice overload</small></div>
+        <div class="item">A9 Advanced Filter Engine<small>Filtering is not curation</small></div>
+        <div class="item">A10 Offline Download<small>Unrelated to the friction</small></div></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
