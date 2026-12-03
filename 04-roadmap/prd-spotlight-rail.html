@@ -36,7 +36,7 @@
 <body>
 <div class="wrap">
   <h1>PRD: Spotlight Curated Rail</h1>
-  <p class="lead">Author: [your name] · Status: Draft · Target: 3-week sprint (2 engineers + 1 designer), then a pilot readout</p>
+  <p class="lead">Author: Dimitra Zafeiropoulou · Status: Draft · Target: 3-week sprint (2 engineers + 1 designer), then a pilot readout</p>
 
   <section class="card" style="--c:#6ea0ff">
     <span class="pill">Step 1 · Vision</span><h2>The Big Picture</h2>
@@ -55,7 +55,7 @@
 
     <h3>Success metrics</h3>
     <div class="grid">
-      <div class="box"><b>Primary</b>Homepage-to-play conversion: % of homepage visitors who start playing a title. Baseline 29%; target <b>32% (+3 points)</b>.</div>
+      <div class="box"><b>Primary</b>Homepage-to-play conversion: % of homepage visitors who start playing a title. Baseline 29%; target <b>32% (+3 points, estimate)</b>.</div>
       <div class="box"><b>Guardrails (must not drop)</b>Power User sessions (4.8/week) and monthly LTV ($14.20); mobile DAU (1.49M).</div>
       <div class="box"><b>Supporting</b>Month 1 retention: Spotlight cohorts 74-79% vs Full-Library 63-68% (correlational).</div>
       <div class="box"><b>Decision window</b>Go/no-go after one full cohort reaches Month 1. Threshold set before launch by the owner.</div>
@@ -82,11 +82,11 @@
     <div class="moscow">
       <div class="col" style="--k:#7ee0a0"><h4>Must</h4><ul>
         <li>Rail in a top homepage position, web and mobile</li><li>Editor-chosen titles, no algorithmic ranking</li>
-        <li>One tap from tile to play</li><li>Homepage-to-play tracking split by rail vs non-rail plays</li><li>Existing rows unchanged</li></ul></div>
+        <li>One tap from tile to play</li><li>Homepage-to-play tracking split by rail vs non-rail plays</li><li>Existing rows unchanged</li><li>Holdout group to measure lift</li></ul></div>
       <div class="col" style="--k:#5bc8f0"><h4>Should</h4><ul>
         <li>"Picked for tonight" label</li><li>A3 Hidden Gem badge</li><li>Simple way for editors to refresh picks</li></ul></div>
       <div class="col" style="--k:#f5c542"><h4>Could (NEXT)</h4><ul>
-        <li>A2 "Why You'll Love This" line (needs AI copy)</li><li>Holdout group / A/B split to measure lift</li></ul></div>
+        <li>A2 "Why You'll Love This" line (needs AI copy)</li></ul></div>
       <div class="col" style="--k:#ff7a7a"><h4>Won't</h4><ul>
         <li>Personalized ordering (A5)</li><li>Mood filter (A4)</li><li>Curator profiles (A7)</li><li>Digest email (A6)</li></ul></div>
     </div>
@@ -98,8 +98,18 @@
       <li>Events must distinguish plays that start from the rail from plays that start elsewhere on the homepage.</li>
     </ul>
 
-    <h3>Decisions (proposed by the PM)</h3>
-    <ul><li>Rail size: 6 titles, minimum 3</li><li>Owner and cadence: editorial lead, refreshed weekly (alert after 7 days)</li><li>Target: homepage-to-play 29% to 32% (+3 points)</li><li>Hidden Gem rule: editor-flagged, passes review, low viewcount (bottom half)</li></ul>
+    <h3>Prioritization &amp; rationale</h3>
+    <p>Scored Value vs Effort (1-5) for 2 engineers + 1 designer on a 3-week sprint.</p>
+    <ul>
+      <li><b>A1 Spotlight Curated Rail (5/1) · NOW:</b> puts a good pick in front of the viewer who scrolls for 20 minutes (UXR-01).</li>
+      <li><b>A3 Hidden Gem Badge (3/1) · NOW:</b> cheap quality signal; low viewcount is not proof of taste fit, so it is tracked separately.</li>
+      <li><b>A2 "Why You'll Love This" (4/2) · NEXT:</b> relieves choice anxiety (UXR-09, 10, 12) but needs AI copy.</li>
+      <li><b>A5 (4/4), A4 (3/3), A6 (2/2), A7 (2/3) · LATER:</b> too heavy, add a step before play, or barely move homepage-to-play.</li>
+      <li><b>A8 (1/5), A9 (2/4), A10 (1/4) · CUT:</b> Sales/Engineering asks that do not remove choice overload.</li>
+    </ul>
+
+    <h3>Open items, filled with estimates (owner to confirm)</h3>
+    <ul class="tbd"><li>Rail size: 6 titles, minimum 3</li><li>Owner and cadence: editorial lead, weekly; stale alert after 7 days (UXR-04 reference)</li><li>Target: 29% to 32%; ~3,700 visitors per arm</li><li>Hidden Gem rule: editor-flagged, bottom half by viewcount</li></ul>
   </section>
 
   <section class="card" style="--c:#f5c542">
@@ -113,9 +123,9 @@
 
     <h3>Edge cases</h3>
     <ul>
-      <li><b>Unavailable title:</b> removed from the rail rather than shown broken. If fewer than 3 remain, hide the whole rail so the homepage never shows a near-empty Spotlight. <span class="tbd">(Proposed; owner can change the threshold.)</span></li>
-      <li><b>Empty or stale rail:</b> if the editors haven't refreshed within the agreed cadence, keep the last picks and alert the editors; never show a blank section. If the picks are empty, hide the rail. <span class="tbd">(Proposed.)</span></li>
-      <li><b>Already-watched titles:</b> hide titles the viewer has already finished, so the rail only offers something new for tonight. <span class="tbd">(Proposed.)</span></li>
+      <li><b>Unavailable title:</b> removed from the rail rather than shown broken. If fewer than 3 remain, hide the whole rail so the homepage never shows a near-empty Spotlight. <span class="tbd">(Design rule, owner to confirm.)</span></li>
+      <li><b>Empty or stale rail:</b> if the editors haven't refreshed within the agreed cadence, keep the last picks and alert the editors; never show a blank section. If the picks are empty, hide the rail. <span class="tbd">(Design rule, owner to confirm.)</span></li>
+      <li><b>Already-watched titles:</b> hide titles the viewer has already finished, so the rail only offers something new for tonight. <span class="tbd">(Design rule, owner to confirm.)</span></li>
       <li><b>Quality trust:</b> curation only works if viewers trust the picks. This is the main assumption to test.</li>
     </ul>
 
@@ -128,9 +138,9 @@
 
     <h3>Evals</h3>
     <div class="grid">
-      <div class="box"><b>Primary</b>Homepage-to-play vs the 29% baseline, rail vs non-rail plays; target <b>32% (+3 points)</b>.</div>
+      <div class="box"><b>Primary</b>Homepage-to-play vs the 29% baseline, rail vs non-rail plays; target <b>32% (+3 points, estimate)</b>.</div>
       <div class="box"><b>Guardrails</b>Power User sessions/week, LTV and mobile DAU show no drop during the pilot.</div>
-      <div class="box"><b>Trust check</b>Share of rail plays reaching 30+ minutes (only 38% of starters do today). Target <b>at or above 38%</b>.</div>
+      <div class="box"><b>Trust check</b>Share of rail plays reaching 30+ minutes (only 38% of starters do today). Must not fall below the 38% baseline.</div>
     </div>
   </section>
 </div>

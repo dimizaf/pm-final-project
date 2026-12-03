@@ -141,17 +141,17 @@
   const palette = [["#7c6cff","#1f1a5c"],["#14b8a6","#06312e"],["#f472b6","#4a1233"],["#38bdf8","#0b2f4a"],["#fbbf24","#4a3205"],["#a3e635","#233708"]];
   const grad = i => `linear-gradient(155deg, ${palette[i % 6][0]}, ${palette[i % 6][1]})`;
   const MIN_RAIL = 3;
-  // Launch config (proposed decisions from the PRD).
+  // Launch config (estimates from the PRD; owner to confirm).
   const Q = new URLSearchParams(location.search);
   const CONFIG = {
-    railSize: 6,           // max titles in the rail (minimum 3, else hidden)
-    editorOwner: "editorial lead",
-    cadenceDays: Q.get("cadence") ? +Q.get("cadence") : 7,  // refreshed weekly
+    railSize: 6,           // estimate; hidden below 3
+    editorOwner: "editorial lead", // estimate
+    cadenceDays: Q.get("cadence") ? +Q.get("cadence") : 7,  // estimate: weekly
     lastUpdated: Q.get("lastUpdated") || null,                  // ISO date the editors last refreshed the picks
   };
   const MINUTES_FOR_TRUST = 30;
   // Editorial list: fixed order, no ranking or personalisation logic.
-  // Editors refresh the rail by editing this list. gem = A3 Hidden Gem badge (editor-flagged, low viewcount);
+  // Editors refresh the rail by editing this list. gem = A3 Hidden Gem badge (estimate: editor-flagged, bottom half by viewcount);
   // available:false removes a title from the rail instead of showing it broken (PRD edge case).
   const PICKS = [
     { title: "Pick 1", gem: false, available: true },
@@ -202,7 +202,7 @@
     return b;
   }
 
-  // Watched titles are hidden from the rail on the next visit (PRD edge case, Proposed).
+  // Watched titles are hidden from the rail on the next visit (PRD edge case, design rule).
   const WATCHED = new Set(JSON.parse(localStorage.getItem("spotlight_watched") || "[]"));
 
   function render() {
@@ -210,7 +210,7 @@
     if (CONFIG.railSize) picks = picks.slice(0, CONFIG.railSize);
     if (CONFIG.cadenceDays && CONFIG.lastUpdated) {
       const age = Math.floor((Date.now() - new Date(CONFIG.lastUpdated)) / 864e5);
-      // Stale rail: keep the last picks visible and alert editors (PRD edge case, Proposed).
+      // Stale rail: keep the last picks visible and alert editors (PRD edge case, design rule).
       if (age > CONFIG.cadenceDays) track("rail_stale_alert", { age_days: age, cadence_days: CONFIG.cadenceDays, owner: CONFIG.editorOwner });
     }
     const show = VARIANT === "treatment" && picks.length >= MIN_RAIL;

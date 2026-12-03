@@ -10,23 +10,23 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 
 | # | Deliverable | Module | Status | File |
 |---|---|---|---|---|
-| 1 | **Strategic Discovery Map** (groundwork) | M1 | ☐ | `01-product-thinking/strategic-map.md` |
-| 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | ☐ | `01-product-thinking/problem-hook.md` |
-| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ☐ | `02-discovery/ai-synthesis.md` |
-| 2 | **Competitive Analysis & Journey Map** | M2 | ☐ | `02-discovery/competitive-and-journey.md` |
-| 3 | **Hypothesis & Success Metrics** | M3 | ☐ | `03-analytics/hypothesis-and-metrics.md` |
-| 4 | **Roadmap, PRD & Prototype** | M4 | ☐ | `04-roadmap/roadmap-prd-prototype.md` |
-| 4 | **PRD & Prototype Sprint** | M4 | ☐ | `04-roadmap/prd-and-prototype.md` |
-| 5 | **Experimentation Plan** | M5 | ☐ | `05-experimentation/experimentation-plan.md` |
-| 6 | **GTM Strategy & Success Dashboard** | M6 | ☐ | `06-launch/gtm-and-dashboard.md` |
-| 6 | **Individual Insights** (reflection) | M6 | ☐ | Filled in on the Final Project Deliverables Builder |
+| 1 | **Strategic Discovery Map** (groundwork) | M1 | ✅ | `01-product-thinking/strategic-map.md` |
+| 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | ✅ | `01-product-thinking/problem-hook.md` |
+| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ✅ | `02-discovery/ai-synthesis.md` |
+| 2 | **Competitive Analysis & Journey Map** | M2 | ✅ | `02-discovery/competitive-and-journey.md` |
+| 3 | **Hypothesis & Success Metrics** | M3 | ✅ | `03-analytics/hypothesis-and-metrics.md` |
+| 4 | **Roadmap, PRD & Prototype** | M4 | ✅ | `04-roadmap/roadmap-prd-prototype.md` |
+| 4 | **PRD & Prototype Sprint** | M4 | ✅ | `04-roadmap/prd-and-prototype.md` |
+| 5 | **Experimentation Plan** | M5 | ✅ | `05-experimentation/experimentation-plan.md` |
+| 6 | **GTM Strategy & Success Dashboard** | M6 | ✅ | `06-launch/gtm-and-dashboard.md` |
+| 6 | **Individual Insights** (reflection) | M6 | ✅ | Filled in on the Final Project Deliverables Builder |
 | ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | Downloaded from the builder and submitted with your repo link |
 
 ## The project in one sentence
 
 _What is your product concept, who is it for, and what's the single bet you're making?_
 
-___
+**StreamLine Spotlight:** an editor-curated rail at the top of the homepage for heavy viewers who scroll ~20 minutes and give up (UXR-01). The bet: a few hand-picked titles lift homepage-to-play conversion above today's 29% without hurting Power User sessions (4.8/week), LTV ($14.20) or mobile DAU (1.49M).
 
 ## How to submit
 
