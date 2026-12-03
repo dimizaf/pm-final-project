@@ -44,6 +44,19 @@ Eliminate choice paralysis: replace "scroll for 20 minutes and give up" with a s
 | **Could (NEXT)** | A2 "Why You'll Love This" line (needs AI copy); holdout group / A/B split to measure lift |
 | **Won't** | Personalized ordering (A5), mood filter (A4), curator profiles (A7), digest email (A6) |
 
+### Prioritization & rationale
+Scored on Value vs Effort (1-5) for a team of 2 engineers + 1 designer on a 3-week sprint. Full table: `roadmap-prd-prototype.md`.
+
+| Feature | Value | Effort | Decision | Why |
+|---|---|---|---|---|
+| A1 Spotlight Curated Rail | 5 | 1 | NOW | Puts a good pick in front of the viewer who scrolls for 20 minutes, so it moves homepage-to-play directly. |
+| A3 Hidden Gem Badge | 3 | 1 | NOW | Cheap quality signal; low viewcount is not proof of taste fit, so it is tracked separately. |
+| A2 "Why You'll Love This" label | 4 | 2 | NEXT | Relieves choice anxiety (UXR-09, 10, 12) but needs AI copy, risky for this sprint. |
+| A5 Personalized Spotlight Queue | 4 | 4 | LATER | Too heavy for this team; recommendations are already weak (BUG-1091). |
+| A4 Mood-Based Entry Point | 3 | 3 | LATER | Adds a step before playback, which risks the primary metric. |
+| A6 Digest Email, A7 Curator Profiles | 2 | 2-3 | LATER | Barely move homepage-to-play; A7 has only one interview behind it. |
+| A8 Watch Party, A9 Filter Engine, A10 Offline Download | 1-2 | 4-5 | CUT | Sales/Engineering asks that do not remove choice overload. |
+
 ### Open items (to be set by the owner)
 - Number of titles in the rail
 - Who curates, and how often the picks refresh

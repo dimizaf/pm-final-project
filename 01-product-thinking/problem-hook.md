@@ -46,7 +46,7 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+> Based on the 20-minute scroll in UXR-01 and a 29% homepage-to-play conversion, I believe that curating the catalog for heavy viewers who feel overwhelmed choosing will result in viewers picking and playing a title faster, as measured by a [X%] increase in homepage-to-play conversion. I will protect Power User sessions (4.8/week), LTV ($14.20) and mobile DAU (1.49M) and make a go/no-go decision after one full cohort reaches Month 1.
 
 ## Link to full artifact
 

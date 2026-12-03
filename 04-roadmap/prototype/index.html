@@ -51,7 +51,6 @@
   .tile:hover .play-ov, .tile:focus-visible .play-ov { opacity: 1; }
   @media (hover: none) { .play-ov { opacity: .0; } }
   .gem { position: absolute; z-index: 2; top: 10px; right: 10px; font-size: 10px; font-weight: 800; background: #14b8a6; color: #04201d; padding: 3px 8px; border-radius: 999px; }
-  .pick { position: absolute; z-index: 2; top: 10px; left: 10px; font-size: 10px; font-weight: 800; background: var(--amber); color: #1c1500; padding: 3px 8px; border-radius: 999px; }
   .cap { position: relative; z-index: 1; font-weight: 700; font-size: 14px; line-height: 1.2; }
   .info { padding: 8px 2px 0; }
   .info b { display: block; font-size: 13px; font-weight: 600; }
@@ -152,9 +151,17 @@
   };
   const MINUTES_FOR_TRUST = 30;
   // Editorial list: fixed order, no ranking or personalisation logic.
-  const EDITOR_PICKS = ["Pick 1", "Pick 2", "Pick 3", "Pick 4", "Pick 5"];
-  // A3 Hidden Gem badge: flagged by hand. The rule for what counts as a gem is to be decided.
-  const HIDDEN_GEMS = new Set(["Pick 2", "Pick 4"]);
+  // Editors refresh the rail by editing this list. gem = A3 Hidden Gem badge (rule to be decided);
+  // available:false removes a title from the rail instead of showing it broken (PRD edge case).
+  const PICKS = [
+    { title: "Pick 1", gem: false, available: true },
+    { title: "Pick 2", gem: true,  available: true },
+    { title: "Pick 3", gem: false, available: true },
+    { title: "Pick 4", gem: true,  available: true },
+    { title: "Pick 5", gem: false, available: true },
+  ];
+  const EDITOR_PICKS = PICKS.filter(p => p.available).map(p => p.title);
+  const HIDDEN_GEMS = new Set(PICKS.filter(p => p.gem).map(p => p.title));
   const ROWS = {
     continue: ["Title A", "Title B"],
     trending: ["Title C", "Title D", "Title E", "Title F", "Title G"],
@@ -182,7 +189,6 @@
     const p = document.createElement("div");
     p.className = "poster";
     p.style.background = grad(idx);
-    if (row === "spotlight") p.insertAdjacentHTML("beforeend", `<span class="pick">Editor's pick</span>`);
     if (row === "spotlight" && HIDDEN_GEMS.has(title)) { p.insertAdjacentHTML("beforeend", `<span class="gem">Hidden gem</span>`); b.dataset.gem = "1"; }
     p.insertAdjacentHTML("beforeend", `<span class="glyph" aria-hidden="true">${title.slice(-1)}</span><span class="play-ov" aria-hidden="true"><i>▶</i></span>`);
     const cap = document.createElement("span");
