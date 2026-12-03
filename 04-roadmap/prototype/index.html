@@ -142,6 +142,15 @@
   const palette = [["#7c6cff","#1f1a5c"],["#14b8a6","#06312e"],["#f472b6","#4a1233"],["#38bdf8","#0b2f4a"],["#fbbf24","#4a3205"],["#a3e635","#233708"]];
   const grad = i => `linear-gradient(155deg, ${palette[i % 6][0]}, ${palette[i % 6][1]})`;
   const MIN_RAIL = 3;
+  // Launch config. null = not decided yet (do not guess); the prototype then skips that rule.
+  const Q = new URLSearchParams(location.search);
+  const CONFIG = {
+    railSize: null,        // max titles in the rail; null = show all picks (min 3)
+    editorOwner: null,     // curation owner, to be decided
+    cadenceDays: Q.get("cadence") ? +Q.get("cadence") : null,  // stale after N days; to be decided
+    lastUpdated: Q.get("lastUpdated") || null,                  // ISO date the editors last refreshed the picks
+  };
+  const MINUTES_FOR_TRUST = 30;
   // Editorial list: fixed order, no ranking or personalisation logic.
   const EDITOR_PICKS = ["Pick 1", "Pick 2", "Pick 3", "Pick 4", "Pick 5"];
   // A3 Hidden Gem badge: flagged by hand. The rule for what counts as a gem is to be decided.
@@ -186,12 +195,22 @@
     return b;
   }
 
+  // Watched titles are hidden from the rail on the next visit (PRD edge case, Proposed).
+  const WATCHED = new Set(JSON.parse(localStorage.getItem("spotlight_watched") || "[]"));
+
   function render() {
-    const show = VARIANT === "treatment" && EDITOR_PICKS.length >= MIN_RAIL;
+    let picks = EDITOR_PICKS.filter(t => !WATCHED.has(t));
+    if (CONFIG.railSize) picks = picks.slice(0, CONFIG.railSize);
+    if (CONFIG.cadenceDays && CONFIG.lastUpdated) {
+      const age = Math.floor((Date.now() - new Date(CONFIG.lastUpdated)) / 864e5);
+      // Stale rail: keep the last picks visible and alert editors (PRD edge case, Proposed).
+      if (age > CONFIG.cadenceDays) track("rail_stale_alert", { age_days: age, cadence_days: CONFIG.cadenceDays, owner: CONFIG.editorOwner });
+    }
+    const show = VARIANT === "treatment" && picks.length >= MIN_RAIL;
     $("spotSection").style.display = show ? "block" : "none";
     if (show) {
-      EDITOR_PICKS.forEach((t, i) => $("spotlight").appendChild(tile(t, i, "spotlight")));
-      track("rail_impression", { titles: EDITOR_PICKS.length, hidden_gems: HIDDEN_GEMS.size, viewport: viewport() });
+      picks.forEach((t, i) => $("spotlight").appendChild(tile(t, i, "spotlight")));
+      track("rail_impression", { titles: picks.length, hidden_gems: picks.filter(t => HIDDEN_GEMS.has(t)).length, viewport: viewport() });
     } else if (VARIANT === "treatment") {
       track("rail_hidden", { reason: "fewer_than_" + MIN_RAIL + "_titles" });
     }
@@ -205,7 +224,23 @@
     requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = "width 20s linear"; bar.style.width = "100%"; }));
   }
 
+  // Playback is simulated: the 20s bar stands for the title's full runtime, so watched minutes are scaled from it.
+  let cur = null, playedMs = 0, resumedAt = 0;
+  const runtimeMin = idx => { const m = META[+idx % META.length].match(/(\d+)h (\d+)m/); return m ? +m[1] * 60 + +m[2] : 0; };
+  const nowPlayedMs = () => playedMs + (paused || !resumedAt ? 0 : Date.now() - resumedAt);
+  function endPlayback() {
+    if (!cur) return;
+    const pct = Math.min(1, nowPlayedMs() / 20000);
+    const minutes = Math.round(pct * runtimeMin(cur.idx));
+    track("playback_stopped", { source: cur.source, title: cur.title, hidden_gem: cur.gem, watched_minutes_simulated: minutes, reached_30min: minutes >= MINUTES_FOR_TRUST });
+    cur = null;
+  }
+  let lastTile = null;
   function play(row, title, idx) {
+    endPlayback();
+    cur = { source: row === "spotlight" ? "spotlight_rail" : "other:" + row, title, idx, gem: row === "spotlight" && HIDDEN_GEMS.has(title) };
+    playedMs = 0; resumedAt = Date.now();
+    if (row === "spotlight") { WATCHED.add(title); localStorage.setItem("spotlight_watched", JSON.stringify([...WATCHED])); }
     track("homepage_to_play", { source: row === "spotlight" ? "spotlight_rail" : "other:" + row, title, hidden_gem: row === "spotlight" && HIDDEN_GEMS.has(title), viewport: viewport() });
     $("playing").textContent = title;
     $("pmeta").textContent = "Now playing · " + META[+idx % META.length];
@@ -217,19 +252,20 @@
     $("pp").focus();
   }
 
-  function stop() { $("player").classList.remove("on"); }
+  function stop() { endPlayback(); $("player").classList.remove("on"); if (lastTile) lastTile.focus(); }
 
   document.addEventListener("click", e => {
     const a = e.target.closest(".arrow");
     if (a) { const r = a.parentElement.querySelector(".rail"); r.scrollBy({ left: a.dataset.dir * r.clientWidth * .8, behavior: "smooth" }); return; }
     const t = e.target.closest(".tile");
-    if (t) play(t.dataset.row, t.dataset.title, t.dataset.idx);
+    if (t) { lastTile = t; play(t.dataset.row, t.dataset.title, t.dataset.idx); }
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") stop(); });
   $("back").onclick = stop;
   $("close").onclick = stop;
   $("pp").onclick = () => {
     const bar = $("prog");
+    if (!paused) playedMs = nowPlayedMs(); else resumedAt = Date.now();
     paused = !paused;
     if (paused) { const w = bar.getBoundingClientRect().width / bar.parentElement.getBoundingClientRect().width * 100; bar.style.transition = "none"; bar.style.width = w + "%"; }
     else { bar.style.transition = "width 20s linear"; bar.style.width = "100%"; }
@@ -237,8 +273,28 @@
     $("pp").setAttribute("aria-label", paused ? "Play" : "Pause");
   };
 
+  // Console helper for the dashboard KPIs: plays by variant and source, plus Hidden Gem plays.
+  window.summary = () => {
+    const plays = window.events.filter(e => e.name === "homepage_to_play");
+    const stops = window.events.filter(e => e.name === "playback_stopped");
+    const gemStops = stops.filter(e => e.hidden_gem);
+    return {
+      variant: VARIANT, plays: plays.length,
+      rail: plays.filter(e => e.source === "spotlight_rail").length,
+      hidden_gem: plays.filter(e => e.hidden_gem).length,
+      gem_reached_30min: gemStops.filter(e => e.reached_30min).length + "/" + gemStops.length,
+    };
+  };
+
+  // Guardrail proxy: sessions in the last 7 days from this browser. LTV and DAU need backend data.
+  const WEEK = 7 * 864e5;
+  const sessions = JSON.parse(localStorage.getItem("spotlight_sessions") || "[]").filter(t => Date.now() - t < WEEK);
+  sessions.push(Date.now());
+  localStorage.setItem("spotlight_sessions", JSON.stringify(sessions));
+
   render();
-  track("homepage_view", { viewport: viewport() });
+  track("homepage_view", { viewport: viewport(), sessions_last_7d: sessions.length });
+  addEventListener("pagehide", endPlayback);
 </script>
 </body>
 </html>
