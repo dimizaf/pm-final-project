@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My product, Product Management Foundations Final Project</title>
+<style>
+:root{
+  --bg:#07162C;--bg2:#0b1f3d;--fg:#ffffff;--muted:rgba(255,255,255,.72);--dim:rgba(255,255,255,.5);
+  --line:rgba(255,255,255,.10);--card:rgba(255,255,255,.04);--card2:rgba(255,255,255,.07);--acc:#3b82f6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(59,130,246,.14) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 90% 90%,rgba(168,139,250,.08) 0%,transparent 60%)}
+a{color:var(--acc)}
+h1,h2,h3,h4{margin:0;letter-spacing:-.01em}
+
+/* Chrome */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:20;background:linear-gradient(90deg,var(--acc),#a78bfa);transition:width .3s ease}
+.nav{position:fixed;right:22px;bottom:20px;z-index:20;display:flex;align-items:center;gap:8px;background:rgba(7,22,44,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px}
+.nav .count{font-size:12px;font-weight:700;color:var(--muted);min-width:46px;font-variant-numeric:tabular-nums}
+.nav button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--fg);font-size:14px;cursor:pointer;display:grid;place-items:center}
+.nav button:hover{background:var(--acc);border-color:var(--acc)}
+.dots{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px}
+.dots a{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);display:block;transition:all .2s}
+.dots a.on{background:var(--acc);height:22px;border-radius:4px}
+
+/* Slides */
+.slide{position:relative;z-index:1;min-height:100vh;padding:84px 7vw 88px;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;border-bottom:1px solid var(--line)}
+.inner{width:100%;max-width:1180px;margin:0 auto}
+.s-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px;flex-wrap:wrap}
+.m-num{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--col,var(--acc));background:color-mix(in srgb,var(--col,var(--acc)) 13%,transparent);border:1px solid color-mix(in srgb,var(--col,var(--acc)) 40%,transparent);border-radius:999px;padding:6px 14px;margin-bottom:14px}
+.s-title{font-size:clamp(30px,4vw,48px);font-weight:850;line-height:1.08}
+.s-title .accent{color:var(--col,var(--acc))}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.lede{color:var(--muted);font-size:18px;max-width:760px;margin:14px 0 0}
+h4.sub{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--col,var(--acc));margin:30px 0 12px}
+h4.sub:first-child{margin-top:0}
+p{margin:0 0 10px}
+
+/* Hero */
+.hero{text-align:center;align-items:center}
+.badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.4);border-radius:999px;padding:7px 16px;margin-bottom:28px}
+.hero h1{font-size:clamp(56px,10vw,128px);font-weight:900;line-height:1;margin-bottom:36px;background:linear-gradient(135deg,#fff 0%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta{display:inline-block;background:var(--acc);color:#07162C;text-decoration:none;padding:14px 30px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 10px 30px rgba(59,130,246,.35)}
+.cta:hover{filter:brightness(1.1)}
+.hint{margin-top:48px;font-size:12px;color:var(--dim);letter-spacing:.06em}
+
+/* Cards and tables */
+.card{background:var(--card);border:1px solid color-mix(in srgb,var(--col,var(--acc)) 30%,transparent);border-radius:16px;padding:22px 24px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tbl-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;overflow-x:auto;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:10.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--col,var(--acc));padding:14px 18px;background:color-mix(in srgb,var(--col,var(--acc)) 10%,transparent);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:14px 18px;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.k{font-weight:700;color:#fff;min-width:180px}
+td.num{text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+td.mute{color:var(--muted)}
+.pill{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.1em;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.p-now{background:rgba(52,211,153,.16);color:#34d399}
+.p-next{background:rgba(96,165,250,.16);color:#60a5fa}
+.p-later{background:rgba(251,191,36,.16);color:#fbbf24}
+.p-cut{background:rgba(248,113,113,.16);color:#f87171}
+.q{font-size:12px;color:var(--muted)}
+
+/* Definition list */
+.dl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.dl .card b{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--col,var(--acc));margin-bottom:8px}
+.dl .card p{font-size:14.5px;margin:0}
+.dl .wide{grid-column:1/-1}
+
+/* Steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px;position:relative}
+.steps .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--col,var(--acc));color:#07162C;font-weight:900;font-size:13px;margin-bottom:10px}
+
+/* Flow */
+.flow{display:flex;align-items:stretch;gap:0;margin-bottom:16px;flex-wrap:wrap}
+.flow .node{flex:1;min-width:150px;background:linear-gradient(135deg,color-mix(in srgb,var(--col) 22%,transparent),transparent 80%);border:1px solid color-mix(in srgb,var(--col) 45%,transparent);border-radius:14px;padding:14px 16px;text-align:center}
+.flow .node b{display:block;font-size:16px}
+.flow .node span{font-size:13px;color:var(--muted)}
+.flow .arr{display:grid;place-items:center;padding:0 10px;color:var(--col);font-size:20px;font-weight:900}
+.stage h5{margin:0 0 10px;font-size:15px}
+.stage h5 .n{color:var(--col);margin-right:6px}
+.stage dl{margin:0}
+.stage dt{font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--col);margin-top:10px}
+.stage dt:first-child{margin-top:0}
+.stage dd{margin:3px 0 0;font-size:13.5px}
+
+/* Roadmap columns */
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lane{border-radius:14px;padding:18px;background:var(--card);border-top:3px solid var(--k)}
+.lane h5{margin:0 0 10px;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--k)}
+.lane ul{margin:0;padding-left:18px;font-size:14px}
+.lane li{margin-bottom:6px}
+
+/* Bullets */
+ul.clean{margin:0;padding-left:18px}
+ul.clean li{margin-bottom:10px;font-size:15px}
+ul.clean li strong{color:#fff}
+.anchors{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.anchors .card p{font-size:14.5px;margin:0}
+.anchors .card b{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--col);margin-bottom:6px}
+.team{display:inline-flex;gap:8px;align-items:center;font-size:14px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.callout{border-left:3px solid var(--col,var(--acc));background:var(--card);border-radius:0 14px 14px 0;padding:18px 22px;font-size:15.5px}
+.note{color:var(--muted);font-style:italic}
+
+/* Insights */
+.in-card{background:var(--card);border:1px solid color-mix(in srgb,var(--col) 40%,transparent);border-radius:16px;padding:24px 26px;position:relative;overflow:hidden}
+.in-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--col)}
+.in-label{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--col);margin-bottom:12px}
+.in-card p{font-size:15.5px;font-weight:500;margin:0 0 12px}
+.in-card ul{margin:0;padding-left:18px}
+.in-card li{font-size:15px;margin-bottom:10px}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+
+@media(max-width:980px){
+  .grid3,.grid4,.steps,.lanes{grid-template-columns:repeat(2,1fr)}
+  .dots{display:none}
+}
+@media(max-width:700px){
+  .slide{padding:72px 20px 90px}
+  .grid2,.grid3,.grid4,.steps,.lanes,.dl,.anchors{grid-template-columns:1fr}
+  .flow{flex-direction:column}.flow .arr{transform:rotate(90deg);padding:6px}
+}
+@media print{
+  html{scroll-snap-type:none}
+  .progress,.nav,.dots,.hint{display:none}
+  body::before{display:none}
+  .slide{min-height:auto;break-after:page;page-break-after:always;border:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="dots" id="dots" aria-label="Slides"></nav>
+<div class="nav" aria-label="Slide navigation">
+  <span class="count" id="count">1 / 9</span>
+  <button id="prev" aria-label="Previous slide">&uarr;</button>
+  <button id="next" aria-label="Next slide">&darr;</button>
+</div>
+
+<main>
+
+<!-- 1 · Title -->
+<section class="slide hero" id="s1" data-title="My product">
+  <div class="inner">
+    <span class="badge">Product Management Foundations &middot; Final Project</span>
+    <h1>My product</h1>
+    <a class="cta" href="https://github.com/dimizaf/pm-final-project" target="_blank" rel="noopener">View the repo &rarr;</a>
+  </div>
+</section>
+
+<!-- 2 · The product -->
+<section class="slide" id="s2" data-title="From problem to launch">
+  <div class="inner">
+    <div class="eyebrow">The product</div>
+    <h2 class="s-title">From problem to launch</h2>
+    <p class="lede">One product carried through every stage of the product development life cycle, one deliverable per module.</p>
+    <div class="grid3" style="margin-top:40px">
+      <a class="card" href="#s3" style="--col:#34d399;text-decoration:none;color:inherit"><span class="m-num">1 &middot; Module 1</span><div><b>Problem Hook &amp; Value Proposition</b></div></a>
+      <a class="card" href="#s4" style="--col:#34d399;text-decoration:none;color:inherit"><span class="m-num">1 &middot; Module 3</span><div><b>Data-Backed Hypothesis</b></div></a>
+      <a class="card" href="#s5" style="--col:#22d3ee;text-decoration:none;color:inherit"><span class="m-num">2 &middot; Module 2</span><div><b>Competitive Analysis &amp; Journey Map</b></div></a>
+      <a class="card" href="#s6" style="--col:#60a5fa;text-decoration:none;color:inherit"><span class="m-num">3 &middot; Module 4</span><div><b>Roadmap, PRD &amp; Prototype</b></div></a>
+      <a class="card" href="#s7" style="--col:#3b82f6;text-decoration:none;color:inherit"><span class="m-num">4 &middot; Module 5</span><div><b>Experimentation Plan</b></div></a>
+      <a class="card" href="#s8" style="--col:#818cf8;text-decoration:none;color:inherit"><span class="m-num">5 &middot; Module 6</span><div><b>GTM Launch Plan &amp; Success Dashboard</b></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Module 1 -->
+<section class="slide" id="s3" style="--col:#34d399" data-title="Problem Hook &amp; Value Proposition">
+  <div class="inner">
+    <div class="s-head"><div><span class="m-num">1 &middot; Module 1</span><h2 class="s-title">Problem Hook &amp; Value Proposition</h2></div></div>
+    <h4 class="sub">Cold-read self-review</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Question</th><th>Your answer</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Is the business risk high-stakes enough to justify a new initiative?</td><td>Partly proven. Churn evidence is a single data point, so segment size and churn impact still need quantifying (Module 3). The link between weak curation and lost customers is direct, and flat engagement supports urgency.</td></tr>
+          <tr><td class="k">Is the moment of misery systemic, or just an edge case?</td><td>Likely systemic. It appears across independent sources (several interviews and 3 of 6 in the focus group), but these are small-sample research signals with no severity rating, and prevalence is unmeasured.</td></tr>
+          <tr><td class="k">Does the value proposition actually remove the obstacle?</td><td>It targets choice overload and the lack of curation, not the loudest signal: cross-device sync (BUG-1058 Critical, 340+ tickets; BUG-1061 High). Sync causes real drop-off but is a platform-reliability problem with its own owner, outside Spotlight scope. Curation only works if users trust the picks, which must be tested.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Module 3 -->
+<section class="slide" id="s4" style="--col:#34d399" data-title="Data-Backed Hypothesis">
+  <div class="inner">
+    <div class="s-head"><div><span class="m-num">1 &middot; Module 3</span><h2 class="s-title">Data-Backed Hypothesis</h2></div></div>
+    <h4 class="sub">Success metrics</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Type</th><th>Target</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Homepage-to-play conversion (% of homepage visitors who start playing a title)</td><td><span class="pill p-now">North-star / leading indicator</span></td><td>29% baseline → 32% (+3 points, estimate; ~3,700 homepage visitors per arm at 95% confidence, 80% power)</td><td class="mute">Shows whether curation helps viewers choose instead of scrolling and giving up</td></tr>
+          <tr><td class="k">Month 1 retention</td><td><span class="pill p-next">Supporting</span></td><td>No drop vs holdout. Evidence today: Spotlight cohorts 74-79% vs Full-Library 63-68% (correlational)</td><td class="mute">Month 0→1 is the largest leak in every cohort</td></tr>
+          <tr><td class="k">Power User sessions/week and monthly LTV; mobile DAU</td><td><span class="pill p-later">Guardrail</span></td><td>Must not drop below 4.8 sessions/week, $14.20 LTV, 1.49M DAU</td><td class="mute">Curation must not harm the existing base</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Module 2 -->
+<section class="slide" id="s5" style="--col:#22d3ee" data-title="Competitive Analysis &amp; Journey Map">
+  <div class="inner">
+    <div class="s-head"><div><span class="m-num">2 &middot; Module 2</span><h2 class="s-title">Competitive Analysis &amp; Journey Map</h2></div></div>
+
+    <h4 class="sub">Responses</h4>
+    <div class="dl">
+      <div class="card"><b>Role, who are you solving for?:</b><p>A heavy viewer who opens StreamLine to pick something for tonight (UXR-01).</p></div>
+      <div class="card"><b>Goal, what is this user ultimately trying to achieve?:</b><p>Find something genuinely worth their evening quickly, without a long search.</p></div>
+      <div class="card"><b>Friction, the main barrier (moment of misery) stopping them:</b><p>Thousands of titles with nothing signalling what is worth their time, so they scroll for ~20 minutes, watch nothing and give up (UXR-01; some others and 3 of 6 focus-group participants report anxiety about choice, UXR-09, 10, 12).</p></div>
+      <div class="card"><b>External tools the user is forced to use:</b><p>A DVD (observed, UXR-01); some other users report a friend&#39;s tip or a competitor&#39;s curated picks (UXR-04, n = 1), but the research does not show this persona using them.</p></div>
+    </div>
+
+    <h4 class="sub">The process, the 3–5 manual steps they take:</h4>
+    <ol class="steps">
+      <li><span class="n">1</span>Open StreamLine to pick something for tonight (UXR-01).</li>
+      <li><span class="n">2</span>Scroll the catalog for ~20 minutes, with nothing signalling what is worth watching; search (UXR-07 / BUG-1080) and recommendations (UXR-02 / BUG-1091) do not help.</li>
+      <li><span class="n">3</span>Watch nothing and give up choosing (UXR-01).</li>
+      <li><span class="n">4</span>Leave the app for a DVD, the workaround (UXR-01); this is inefficient because it costs ~20 minutes, takes the evening off-platform and does not fix the next choice.</li>
+    </ol>
+
+    <div class="dl" style="margin-top:16px">
+      <div class="card"><b>Core frustration, where the process feels most &quot;broken&quot;:</b><p>Step 2, the ~20 minutes of scrolling, where thousands of titles offer no signal of what is worth the evening and neither search nor recommendations help.</p></div>
+      <div class="card"><b>The evidence, a quote or behavior from the research:</b><p>Behavior: one heavy viewer scrolls ~20 minutes, watches nothing and goes back to a DVD (UXR-01). Quote: &quot;volume went up, quality of my evenings went down&quot; (UXR-04, lapsed subscriber, n = 1); this is a small sample, not prevalence, and it risks the same drift to alternatives that the hook describes.</p></div>
+    </div>
+
+    <h4 class="sub">Journey map, a shareable link or the map file you committed:</h4>
+    <p class="note">Future-state journey (hypothesis, small sample, not validated); the map is written below and no external link exists.</p>
+    <div class="flow" aria-label="flowchart LR">
+      <div class="node"><b>1. Arrive</b><span>Open app for tonight</span></div><div class="arr">&rarr;</div>
+      <div class="node"><b>2. Spot</b><span>See curated picks</span></div><div class="arr">&rarr;</div>
+      <div class="node"><b>3. Choose</b><span>Trust one pick</span></div><div class="arr">&rarr;</div>
+      <div class="node"><b>4. Watch</b><span>Evening saved</span></div>
+    </div>
+    <div class="grid4">
+      <div class="card stage"><h5><span class="n">1.</span>Arrive</h5><dl>
+        <dt>User Action</dt><dd>Opens StreamLine for tonight -&gt; sees curated picks first, not a wall of titles.</dd>
+        <dt>Internal State</dt><dd>Expects effort -&gt; feels relief, because the choice looks small.</dd>
+        <dt>Pain Point Addressed</dt><dd>Thousands of titles, no signal -&gt; a clear signal of what is worth time (UXR-01).</dd></dl></div>
+      <div class="card stage"><h5><span class="n">2.</span>Spot</h5><dl>
+        <dt>User Action</dt><dd>Scans a few human-curated picks -&gt; understands why each is worth watching.</dd>
+        <dt>Internal State</dt><dd>Anxious about choosing -&gt; feels guided by someone with taste (UXR-09, 10, 12).</dd>
+        <dt>Pain Point Addressed</dt><dd>No human curation, repeated franchises -&gt; varied, hand-picked options (UXR-02, BUG-1091).</dd></dl></div>
+      <div class="card stage"><h5><span class="n">3.</span>Choose</h5><dl>
+        <dt>User Action</dt><dd>Picks one title within seconds -&gt; avoids the ~20 minutes of scrolling.</dd>
+        <dt>Internal State</dt><dd>Doubts the algorithm -&gt; feels confident the pick is good.</dd>
+        <dt>Pain Point Addressed</dt><dd>Giving up after scrolling -&gt; a decision made in seconds (UXR-01).</dd></dl></div>
+      <div class="card stage"><h5><span class="n">4.</span>Watch</h5><dl>
+        <dt>User Action</dt><dd>Presses play and finishes -&gt; the evening is spent on StreamLine, not a DVD.</dd>
+        <dt>Internal State</dt><dd>Satisfied -&gt; sees StreamLine as a place for quality, not a &quot;warehouse&quot;.</dd>
+        <dt>Pain Point Addressed</dt><dd>Leaving for a DVD or a competitor -&gt; staying on-platform (UXR-04, n = 1).</dd></dl></div>
+    </div>
+
+    <h4 class="sub">Competitive advantages over the manual workaround (DVD):</h4>
+    <div class="grid3">
+      <div class="card"><span class="m-num">1</span><p><b>Speed:</b> A pick in seconds, not ~20 minutes of scrolling followed by giving up.</p></div>
+      <div class="card"><span class="m-num">2</span><p><b>Freshness:</b> New, hand-picked choices each time, not a fixed stack of owned discs.</p></div>
+      <div class="card"><span class="m-num">3</span><p><b>Trust without effort:</b> Curators&#39; taste replaces a friend&#39;s tip or personal guesswork.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Module 4 -->
+<section class="slide" id="s6" style="--col:#60a5fa" data-title="Roadmap, PRD &amp; Prototype">
+  <div class="inner">
+    <div class="s-head">
+      <div><span class="m-num">3 &middot; Module 4</span><h2 class="s-title">Roadmap, PRD &amp; Prototype</h2><p class="lede">Feature Roadmap, Module 4 · StreamLine Spotlight</p></div>
+      <span class="team"><strong>Team:</strong> 2 engineers + 1 designer</span>
+    </div>
+
+    <h4 class="sub">Strategic anchors</h4>
+    <div class="anchors">
+      <div class="card"><b>Persona:</b><p>A heavy viewer who opens StreamLine to pick something for tonight (UXR-01), who wants something genuinely worth their evening quickly.</p></div>
+      <div class="card"><b>Primary metric:</b><p>Homepage-to-play conversion (% of homepage visitors who start playing a title), baseline 29%, target 32% (+3 points, estimate).</p></div>
+      <div class="card"><b>Moment of misery:</b><p>Thousands of titles with nothing signalling what is worth their time, so they scroll for ~20 minutes, watch nothing and give up (UXR-01); 3 of 6 focus-group participants report anxiety about choice (UXR-09, 10, 12).</p></div>
+      <div class="card"><b>Guardrail:</b><p>Power User sessions (4.8/week) and $14.20 LTV; mobile DAU (1.49M).</p></div>
+    </div>
+
+    <h4 class="sub">Scoring</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Value</th><th>Effort</th><th>Quadrant</th><th>Decision</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="k">A1 Spotlight Curated Rail</td><td class="num">5</td><td class="num">1</td><td>Quick Win</td><td><span class="pill p-now">NOW</span></td><td class="mute">A hand-picked rail puts a good pick in front of the viewer who scrolls for 20 minutes, so it moves homepage-to-play directly.</td></tr>
+          <tr><td class="k">A2 &#39;Why You&#39;ll Love This&#39; Label</td><td class="num">4</td><td class="num">2</td><td>Quick Win</td><td><span class="pill p-next">NEXT</span></td><td class="mute">It relieves choice anxiety (UXR-09, 10, 12), but it needs AI copy, which is a risk for a 3-week sprint with 2 engineers.</td></tr>
+          <tr><td class="k">A3 Hidden Gem Badge</td><td class="num">3</td><td class="num">1</td><td>Quick Win</td><td><span class="pill p-now">NOW</span></td><td class="mute">A cheap quality signal, but low viewcount is not proof of taste fit.</td></tr>
+          <tr><td class="k">A4 Mood-Based Entry Point</td><td class="num">3</td><td class="num">3</td><td>Fill-In</td><td><span class="pill p-later">LATER</span></td><td class="mute">It adds a step before playback, which risks the conversion metric.</td></tr>
+          <tr><td class="k">A5 Personalized Spotlight Queue</td><td class="num">4</td><td class="num">4</td><td>Major Project</td><td><span class="pill p-later">LATER</span></td><td class="mute">High value, but too heavy for this team, and recommendations are already weak (BUG-1091).</td></tr>
+          <tr><td class="k">A6 Spotlight Digest Email</td><td class="num">2</td><td class="num">2</td><td>Fill-In</td><td><span class="pill p-later">LATER</span></td><td class="mute">It works outside the homepage, so it barely moves homepage-to-play.</td></tr>
+          <tr><td class="k">A7 Curator Profiles</td><td class="num">2</td><td class="num">3</td><td>Fill-In</td><td><span class="pill p-later">LATER</span></td><td class="mute">Only one interview supports it, and the persona wants a pick, not another thing to follow.</td></tr>
+          <tr><td class="k">A8 Watch Party (Spotlight)</td><td class="num">1</td><td class="num">5</td><td>Time Sinker</td><td><span class="pill p-cut">CUT</span></td><td class="mute">A Sales ask with no link to choosing what to watch.</td></tr>
+          <tr><td class="k">A9 Advanced Filter Engine</td><td class="num">2</td><td class="num">4</td><td>Time Sinker</td><td><span class="pill p-cut">CUT</span></td><td class="mute">Filtering adds effort for the viewer instead of removing it.</td></tr>
+          <tr><td class="k">A10 Offline Download (Spotlight)</td><td class="num">1</td><td class="num">4</td><td>Time Sinker</td><td><span class="pill p-cut">CUT</span></td><td class="mute">A Sales ask, unrelated to the friction.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lanes" style="margin-top:30px">
+      <div class="lane" style="--k:#34d399"><h5>NOW, 3-week sprint</h5><ul><li>A1 Spotlight Curated Rail</li><li>A3 Hidden Gem Badge</li></ul></div>
+      <div class="lane" style="--k:#60a5fa"><h5>NEXT, following 1-2 sprints</h5><ul><li>A2 &#39;Why You&#39;ll Love This&#39; Label</li></ul></div>
+      <div class="lane" style="--k:#fbbf24"><h5>LATER, backlog</h5><ul><li>A5 Personalized Spotlight Queue</li><li>A4 Mood-Based Entry Point</li><li>A6 Spotlight Digest Email</li><li>A7 Curator Profiles</li></ul></div>
+      <div class="lane" style="--k:#f87171"><h5>✂ Cut List</h5><ul><li>A8 Watch Party (Spotlight): Sales ask, no link to choice overload.</li><li>A9 Advanced Filter Engine: Engineering preference; filtering is not curation.</li><li>A10 Offline Download (Spotlight): Sales ask, unrelated to the friction.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Module 5 -->
+<section class="slide" id="s7" style="--col:#3b82f6" data-title="Experimentation Plan">
+  <div class="inner">
+    <div class="s-head"><div><span class="m-num">4 &middot; Module 5</span><h2 class="s-title">Experimentation Plan</h2></div></div>
+
+    <h4 class="sub">Overview</h4>
+    <div class="callout">Before building anything beyond the MVP, run a staged A/B test of the Spotlight Curated Rail (A1) with Hidden Gem badges (A3) against the current homepage. The test uses a holdout group, and the guardrails are watched throughout. Because the research sample was small and the metrics are correlational, the experiment is what shows whether the rail causes more homepage visitors to start playing. Every threshold below is anchored to a measured baseline; numbers the data cannot give are filled with estimates and marked &quot;(estimate)&quot;.</div>
+
+    <h4 class="sub">What you&#39;re testing</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Element</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Hypothesis under test</td><td>If we show an editor-curated rail at the top of the homepage on web and mobile, more homepage visitors will start playing a title, because it removes the choice overload that makes them scroll for ~20 minutes and give up (UXR-01, 09, 10, 12).</td></tr>
+          <tr><td class="k">Experiment design (A/B, etc.)</td><td>A/B test with a holdout. Treatment: the Spotlight rail with 3 or more editor-picked titles (hidden if fewer than 3), plus Hidden Gem badges. Control: the current homepage, unchanged. Users are randomly assigned and exposure grows in stages (internal, small share, larger share). Exposure (estimate): internal team, then 5%, 25% and a 50/50 split; a 10% holdout stays after full rollout. Sample size: ~3,700 homepage visitors per arm to detect 29% to 32% (95% confidence, 80% power). Rail of 6 titles, refreshed weekly by the editorial lead (estimate). The prototype supports this through <code>?variant=holdout</code>.</td></tr>
+          <tr><td class="k">Primary metric</td><td>Homepage-to-play conversion (% of homepage visitors who start playing a title). Baseline 29%. Target: 32% (+3 points, estimate).</td></tr>
+          <tr><td class="k">Guardrail metric</td><td>Power User sessions per week (4.8), LTV ($14.20) and mobile DAU (1.49M). None may decline vs the holdout. Month 1 retention is a watch metric (Spotlight cohorts 74-79% vs Full-Library 63-68%). Trust check: share of Hidden Gem plays reaching 30+ minutes, which must not fall below the 38% baseline for all starters.</td></tr>
+          <tr><td class="k">Decision rule (ship / kill / pivot)</td><td><span class="pill p-now">Ship</span> if homepage-to-play beats the holdout by at least 3 points (29% to 32%, estimate) with statistical significance and no guardrail declines.<br><br><span class="pill p-later">Pivot</span> if conversion rises but the 30+ minute trust check or a guardrail drops (the rail may be getting clicks but not good picks); revisit the picks, the Hidden Gem rule, or A2 labels.<br><br><span class="pill p-cut">Kill</span> if there is no lift after one full cohort reaches Month 1.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="sub">Findings &amp; decision <em>(after running it)</em></h4>
+    <p class="note">Not run yet. To be filled in after the experiment, with the result per metric, whether the decision rule was met, and the ship, kill or pivot decision.</p>
+  </div>
+</section>
+
+<!-- 8 · Module 6 -->
+<section class="slide" id="s8" style="--col:#818cf8" data-title="GTM Launch Plan &amp; Success Dashboard">
+  <div class="inner">
+    <div class="s-head"><div><span class="m-num">5 &middot; Module 6</span><h2 class="s-title">GTM Launch Plan &amp; Success Dashboard</h2></div></div>
+
+    <h4 class="sub">Go-to-market summary</h4>
+    <div class="callout"><strong>Strategy:</strong> Launch the Spotlight Curated Rail (A1) with Hidden Gem badges (A3) as a staged in-app rollout, not a marketing campaign. The feature is a homepage change, so the audience is existing viewers who open StreamLine to pick something for tonight (UXR-01) and scroll without playing.</div>
+
+    <div class="dl" style="margin-top:16px">
+      <div class="card"><b>Evidence behind the launch:</b><p>only 29% of homepage visitors start playing a title, and only 41% of browsers play (29/71). A heavy viewer scrolls ~20 minutes and gives up (UXR-01), and 3 of 6 focus-group participants report choice anxiety (UXR-09, 10, 12). Mobile DAU is down 21% (1.89M to 1.49M), so the rail ships on mobile too.</p></div>
+      <div class="card"><b>Launch size:</b><p>Staged exposure through an A/B test, with a holdout group keeping the current homepage. Exposure (estimate): internal team, then 5%, 25% and a 50/50 split; a 10% holdout stays after full rollout. ~3,700 homepage visitors per arm are needed to detect 29% to 32%.</p></div>
+    </div>
+
+    <ol class="steps" style="margin-top:16px">
+      <li><span class="n">1</span>Internal and employee test</li>
+      <li><span class="n">2</span>Small share of users, with the guardrails monitored</li>
+      <li><span class="n">3</span>A/B at a larger share, until one full cohort reaches Month 1</li>
+      <li><span class="n">4</span>Full rollout if the decision rule is met</li>
+    </ol>
+
+    <div class="dl" style="margin-top:16px">
+      <div class="card"><b>Channels:</b><p>In-app homepage as the primary channel. Secondary: the app release notes. No email or paid marketing (the Spotlight Digest Email, A6, is on the LATER backlog).</p></div>
+      <div class="card"><b>Not in this launch:</b><p>AI &quot;Why You&#39;ll Love This&quot; labels (A2, NEXT), mood entry (A4), personalised queue (A5), and the Cut items (A8, A9, A10).</p></div>
+      <div class="card"><b>Dependencies and risks:</b><p>The editorial lead owns the picks and refreshes them weekly (estimate; reference: a competitor&#39;s two hand-picked films a week, UXR-04, n = 1). A stale rail is handled by keeping the last picks and alerting editors; the rail is hidden when it has fewer than 3 titles (design rule). Sync bugs (BUG-1058, 1061) and search relevance (BUG-1080) are out of scope and owned elsewhere.</p></div>
+      <div class="card"><b>Caveat:</b><p>The research sample is small and the metrics are correlational, so the A/B test is what proves causation.</p></div>
+    </div>
+
+    <h4 class="sub">Success dashboard</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>KPI</th><th>Baseline</th><th>Target</th><th>Measurement window</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Homepage-to-play conversion (primary)</td><td>29%</td><td>32% (+3 points vs the holdout, estimate)</td><td class="mute">One full cohort reaching Month 1, A/B vs holdout</td></tr>
+          <tr><td class="k">Spotlight rail vs other rows: share of plays (split by source)</td><td>0% (new rail)</td><td>Rail plays per impression at least equal to the best existing row (estimate)</td><td class="mute">First 2 weeks after exposure, then at Month 1</td></tr>
+          <tr><td class="k">Hidden Gem plays reaching 30+ minutes (trust check)</td><td>Only 38% of all starters reach 30+ min</td><td>Not below the 38% baseline</td><td class="mute">Month 1</td></tr>
+          <tr><td class="k">Guardrail: Power User sessions per week</td><td>4.8</td><td>No decline vs holdout</td><td class="mute">Month 1</td></tr>
+          <tr><td class="k">Guardrail: LTV</td><td>$14.20</td><td>No decline vs holdout</td><td class="mute">Month 1 and beyond</td></tr>
+          <tr><td class="k">Guardrail: Mobile DAU</td><td>1.49M</td><td>No further decline (it is down 21%, from 1.89M)</td><td class="mute">Weekly during rollout</td></tr>
+          <tr><td class="k">Month 1 retention (watch metric)</td><td>Spotlight cohorts 74-79%, Full-Library 63-68%</td><td>No drop vs holdout</td><td class="mute">Month 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Individual Insights -->
+<section class="slide" id="s9" data-title="Individual Insights">
+  <div class="inner">
+    <div class="eyebrow">Module 6</div>
+    <h2 class="s-title">Individual Insights</h2>
+    <p class="lede">Where the work was hardest, the moment my thinking changed, and what I learned.</p>
+    <div class="grid3" style="margin-top:36px">
+      <div class="in-card" style="--col:#22d3ee"><div class="in-label">Friction points</div>
+        <p>The hardest part was staying honest about the evidence. The research sample was small (UXR-01, 04, 09, 10, 12), the metrics were correlational, and the funnel could not isolate choice overload as the cause. It was tempting to write a confident target, so I anchored every target to a measured baseline (29% homepage-to-play, 38% reaching 30+ minutes) and labelled every number the data could not give, such as the 32% target, as an estimate.</p>
+        <p>The second challenge was scope. The backlog had ten ideas, including two Sales asks (Watch Party, Offline Download), but the team is 2 engineers and 1 designer on a 3-week sprint. Scoring Value against Effort forced me to say no: A1 and A3 now, A2 next, and A8, A9 and A10 cut. In the prototype, I also had to keep the rail visible at the top, because a hero banner above it broke one of the PRD Must-haves.</p>
+      </div>
+      <div class="in-card" style="--col:#a78bfa"><div class="in-label">Aha moment</div>
+        <p>My aha was that the best move was to remove choice, not add features. Heavy viewers already scroll for about 20 minutes and give up, so more filters or moods only add effort. A small, hand-picked rail at the top of the homepage is the cheapest way to test whether a clear pick lifts homepage-to-play from the 29% baseline.</p>
+      </div>
+      <div class="in-card" style="--col:#fbbf24"><div class="in-label">Key learnings</div>
+        <ul>
+          <li>A metric needs a baseline, a target and a decision window, and the guardrails (Power User sessions, LTV, mobile DAU) matter as much as the headline number.</li>
+          <li>A prototype only helps if it can answer the question. The A/B variant and the tracking split by rail vs other rows came from the success dashboard, not from design taste.</li>
+          <li>A PRD should say what is prioritised and why, not only what is built. I found my first PRD showed the &quot;what&quot; but not the reasoning behind it.</li>
+          <li>Some things cannot be shown in a prototype, such as the 30+ minute trust check and LTV. Saying so is better than faking the numbers.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot">Product Management Foundations &middot; Final Project</div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  const dots = document.getElementById("dots");
+  const count = document.getElementById("count");
+  const bar = document.getElementById("progress");
+  let cur = 0;
+
+  slides.forEach((s, i) => {
+    const a = document.createElement("a");
+    a.href = "#" + s.id;
+    a.title = s.dataset.title.replace(/&amp;/g, "&");
+    a.setAttribute("aria-label", "Slide " + (i + 1));
+    dots.appendChild(a);
+  });
+
+  function setActive(i) {
+    cur = i;
+    count.textContent = (i + 1) + " / " + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + "%";
+    [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i));
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides[i].scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function update() {
+    const mid = innerHeight * 0.35;
+    let idx = 0;
+    slides.forEach((s, i) => { if (s.getBoundingClientRect().top <= mid) idx = i; });
+    if (idx !== cur || !count.textContent) setActive(idx);
+  }
+
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  document.getElementById("next").onclick = () => go(cur + 1);
+  document.getElementById("prev").onclick = () => go(cur - 1);
+  addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === "Home") { e.preventDefault(); go(0); }
+    else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
+  });
+  setActive(0);
+  update();
+})();
+</script>
+</body>
+</html>
