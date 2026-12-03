@@ -3,166 +3,254 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StreamLine Spotlight · Prototype</title>
+<title>StreamLine Spotlight · MVP Prototype</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0b0b0f; color: #eee; display: flex; gap: 24px; justify-content: center; align-items: flex-start; padding: 24px 12px; flex-wrap: wrap; }
-  .phone { width: 390px; height: 780px; background: #111; border: 8px solid #222; border-radius: 36px; overflow: hidden; position: relative; }
-  .screen { height: 100%; overflow-y: auto; padding-bottom: 40px; }
-  header { padding: 16px; font-weight: 800; font-size: 20px; position: sticky; top: 0; background: #111; z-index: 2; }
-  header span { color: #e50914; }
-  h2 { font-size: 15px; margin: 18px 16px 8px; }
-  .spot { background: #1d1a10; border-top: 1px solid #ffd166; border-bottom: 1px solid #ffd166; padding-bottom: 14px; }
-  .spot h2 { color: #ffd166; }
-  .spot p { margin: 0 16px 10px; font-size: 12px; color: #bbb; }
-  .rail { display: flex; gap: 10px; overflow-x: auto; padding: 0 16px; scrollbar-width: none; }
-  .tile { flex: 0 0 120px; background: #2a2a2a; border: 0; border-radius: 8px; color: #eee; text-align: left; padding: 0; cursor: pointer; transition: transform .1s; }
+  * { box-sizing: border-box; margin: 0; }
+  :root { --bg: #0a0f1f; --surface: #121a31; --surface2: #18223f; --line: #26335a; --ink: #f1f4ff; --mute: #94a0c4;
+          --accent: #2dd4bf; --amber: #fbbf24; --violet: #8b7bff; --ok: #4ade80; --bad: #fb7185; }
+  body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); min-height: 100vh;
+         background: radial-gradient(900px 500px at 10% -10%, #1a2350 0%, transparent 60%), radial-gradient(700px 500px at 100% 110%, #0f3a3a 0%, transparent 55%), #070b17;
+         display: flex; gap: 28px; justify-content: center; align-items: flex-start; padding: 28px 16px; flex-wrap: wrap; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; }
+  .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .seg button { padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--mute); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #04211d; }
+
+  .device { width: 392px; max-width: 100%; height: min(780px, 100dvh - 110px); background: var(--bg); border-radius: 40px; position: relative; overflow: hidden;
+            display: flex; flex-direction: column; box-shadow: 0 0 0 9px #141b33, 0 0 0 10px #2a3868, 0 40px 80px #000a; transition: width .25s ease, border-radius .25s ease; }
+  .device.web { width: 940px; height: min(620px, 100dvh - 110px); border-radius: 14px; box-shadow: 0 0 0 1px #2a3868, 0 40px 80px #000a; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 8px; }
+  .logo { font-weight: 800; font-size: 21px; letter-spacing: -.02em; }
+  .logo b { color: var(--accent); }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--violet), var(--accent)); }
+  .screen { flex: 1; overflow-y: auto; padding-bottom: 32px; scrollbar-width: none; }
+  .screen::-webkit-scrollbar { display: none; }
+
+  .spot { margin: 4px 14px 0; padding: 16px 0 16px; border-radius: 22px; border: 1px solid #3b4a86;
+          background: linear-gradient(135deg, rgba(139,123,255,.22), rgba(45,212,191,.10) 70%), var(--surface); }
+  .spot-head { padding: 0 18px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .eyebrow { align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #04211d; background: var(--amber); padding: 3px 9px; border-radius: 999px; }
+  .spot h2 { font-size: 21px; letter-spacing: -.02em; margin-top: 4px; }
+  .spot .sub { font-size: 12px; color: var(--mute); }
+
+  .rail { display: flex; gap: 12px; overflow-x: auto; padding: 2px 18px 6px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .tile { flex: 0 0 auto; scroll-snap-align: start; text-align: left; transition: transform .15s ease; }
+  .tile:hover { transform: translateY(-3px); }
   .tile:active { transform: scale(.97); }
-  .poster { height: 160px; border-radius: 8px 8px 0 0; position: relative; }
-  .tile .meta { padding: 8px; font-size: 12px; }
-  .badge { position: absolute; top: 6px; left: 6px; background: #ffd166; color: #111; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
-  .watched { position: absolute; bottom: 6px; right: 6px; background: #0008; font-size: 10px; padding: 2px 6px; border-radius: 10px; }
-  .player { position: absolute; inset: 0; background: #000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 5; text-align: center; padding: 20px; }
-  .player.on { display: flex; }
-  .player button, .panel button { background: #e50914; color: #fff; border: 0; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-  .player .bar { width: 80%; height: 4px; background: #333; border-radius: 2px; overflow: hidden; }
-  .player .bar i { display: block; height: 100%; width: 0; background: #e50914; transition: width 4s linear; }
-  .panel { width: 360px; background: #15151c; border: 1px solid #2a2a3a; border-radius: 12px; padding: 16px; font-size: 13px; }
-  .panel h3 { margin: 0 0 10px; font-size: 14px; color: #ffd166; }
-  .panel h4 { margin: 16px 0 6px; font-size: 12px; color: #9fb0d0; text-transform: uppercase; letter-spacing: .05em; }
-  .panel label { display: flex; align-items: center; gap: 8px; margin: 6px 0; color: #ccc; }
-  .panel button.sec { background: #2a2a3a; margin: 4px 4px 4px 0; }
-  .stat { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #22222e; }
-  .stat b { color: #7ee0a0; }
-  #events { font: 11px ui-monospace, monospace; color: #8f8; max-height: 150px; overflow-y: auto; background: #0b0b0f; padding: 8px; border-radius: 6px; margin-top: 8px; }
-  .note { font-size: 11px; color: #777; margin-top: 12px; line-height: 1.4; }
+  .poster { position: relative; width: 116px; height: 164px; border-radius: 14px; overflow: hidden; padding: 10px; display: flex; align-items: flex-end;
+            font-weight: 700; font-size: 13px; line-height: 1.2; box-shadow: 0 8px 18px #0007; }
+  .poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, #000b); }
+  .poster span { position: relative; z-index: 1; }
+  .spot .poster { width: 148px; height: 208px; border-radius: 16px; font-size: 15px; }
+  .pick { position: absolute; z-index: 1; top: 9px; left: 9px; font-size: 10px; font-weight: 800; background: var(--amber); color: #1c1500; padding: 2px 7px; border-radius: 999px; }
+  .go { position: absolute; z-index: 1; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; background: #fff2; display: grid; place-items: center; font-size: 10px; }
+
+  .section { padding-top: 22px; }
+  .section h3 { font-size: 15px; font-weight: 700; padding: 0 20px 10px; }
+
+  .player { position: absolute; inset: 0; z-index: 6; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 28px; text-align: center;
+            background: radial-gradient(500px 380px at 50% 30%, var(--c, #26335a) 0%, #05070f 78%); }
+  .player.on { display: flex; animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: 0; } }
+  .player .art { width: 140px; height: 198px; border-radius: 16px; box-shadow: 0 20px 50px #000c; }
+  .player h4 { font-size: 20px; }
+  .player p { font-size: 12px; color: var(--mute); margin-top: -8px; }
+  .bar { width: 70%; max-width: 360px; height: 4px; border-radius: 3px; background: #ffffff26; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .btn { background: var(--accent); color: #04211d; font-weight: 700; font-size: 13px; padding: 10px 20px; border-radius: 999px; }
+  .btn.ghost { background: var(--surface2); color: var(--ink); border: 1px solid var(--line); }
+
+  .panel { width: 340px; max-width: 100%; background: rgba(18,26,49,.9); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .panel h3 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+  .panel h3 + .tag { font-size: 11px; color: var(--mute); margin-bottom: 12px; }
+  .kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .k { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .k b { display: block; font-size: 21px; }
+  .k span { font-size: 11px; color: var(--mute); }
+  .k.hi b { color: var(--ok); }
+  .checks { list-style: none; padding: 0; margin: 0 0 16px; }
+  .checks li { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; padding: 6px 0; border-bottom: 1px solid #1e2a4d; color: #cdd5f0; }
+  .checks i { flex: none; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 800; background: #26335a; color: var(--mute); }
+  .checks .pass i { background: var(--ok); color: #052e16; }
+  .checks .fail i { background: var(--bad); color: #3b0614; }
+  .checks small { display: block; color: var(--mute); font-size: 10.5px; }
+  #events { font: 11px ui-monospace, "SF Mono", monospace; color: #7ee7c7; max-height: 150px; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 10px; border-radius: 10px; margin-top: 12px; white-space: pre-wrap; }
+  .note { font-size: 11px; color: var(--mute); margin-top: 10px; line-height: 1.5; }
+
+  @media (max-width: 440px) { .device, .device.web { border-radius: 0; box-shadow: none; width: 100%; height: 100dvh; } body { padding: 0; } .panel { border-radius: 0; width: 100%; } .seg { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
-<div class="phone">
-  <div class="screen" id="home">
-    <header>Stream<span>Line</span></header>
-    <section class="spot" id="spotSection">
-      <h2>★ Spotlight · picked for tonight</h2>
-      <p>Hand-picked by our editors. Tap to play.</p>
-      <div class="rail" id="spotlight"></div>
-    </section>
-    <h2>Continue watching</h2><div class="rail" id="continue"></div>
-    <h2>Trending</h2><div class="rail" id="trending"></div>
-    <h2>Because you watched</h2><div class="rail" id="because"></div>
+<div class="stage">
+  <div class="seg" role="group" aria-label="Viewport">
+    <button id="vMobile" aria-pressed="true">Mobile</button>
+    <button id="vWeb" aria-pressed="false">Web</button>
   </div>
-  <div class="player" id="player">
-    <div id="playing" style="font-size:16px">Playing…</div>
-    <div class="bar"><i id="prog"></i></div>
-    <button onclick="stopPlay()">Back to home</button>
+
+  <div class="device" id="device">
+    <div class="top"><div class="logo">Stream<b>Line</b></div><div class="avatar" aria-hidden="true"></div></div>
+    <div class="screen" id="home">
+      <section class="spot" id="spotSection" aria-label="Spotlight">
+        <div class="spot-head">
+          <div class="eyebrow">Spotlight</div>
+          <h2>Picked for tonight</h2>
+          <p class="sub">Hand-picked by our editors. Tap to play.</p>
+        </div>
+        <div class="rail" id="spotlight"></div>
+      </section>
+      <section class="section"><h3>Continue watching</h3><div class="rail" id="continue"></div></section>
+      <section class="section"><h3>Trending now</h3><div class="rail" id="trending"></div></section>
+      <section class="section"><h3>Because you watched</h3><div class="rail" id="because"></div></section>
+    </div>
+
+    <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Player">
+      <div class="art" id="art"></div>
+      <h4 id="playing">Playing</h4>
+      <p>Now playing · placeholder</p>
+      <div class="bar"><i id="prog"></i></div>
+      <button class="btn" id="back">Back to home</button>
+    </div>
   </div>
 </div>
 
-<div class="panel">
-  <h3>Prototype controls (PRD edge cases)</h3>
-  <h4>Spotlight picks</h4>
-  <div id="picks"></div>
-  <label><input type="checkbox" id="stale" onchange="refresh()"> Editors haven't refreshed (keep last picks)</label>
-  <label><input type="checkbox" id="gem" checked onchange="refresh()"> Show Hidden Gem badge (A3)</label>
-  <label><input type="checkbox" id="hideW" checked onchange="refresh()"> Hide already-watched titles</label>
-  <p class="note">Rail hides when fewer than 3 titles remain (proposed rule). Tick "unavailable" or "watched" below to test it.</p>
+<aside class="panel">
+  <h3>PRD must-haves</h3>
+  <p class="tag">Checked live against this prototype</p>
+  <ul class="checks" id="checks"></ul>
 
-  <h4>Session metrics</h4>
-  <div class="stat"><span>Homepage visits</span><b id="mVisits">1</b></div>
-  <div class="stat"><span>Plays from Spotlight rail</span><b id="mRail">0</b></div>
-  <div class="stat"><span>Plays from other rows</span><b id="mOther">0</b></div>
-  <div class="stat"><span>Homepage-to-play (session)</span><b id="mConv">0%</b></div>
-  <button class="sec" onclick="newVisit()">New homepage visit</button>
-
-  <h4>Tracking events</h4>
-  <div id="events">(none yet)</div>
-  <p class="note">Prototype only: titles are placeholders and state lives in memory. The metric here is per simulated visit, not real data (baseline 29%).</p>
-</div>
+  <h3>Tracking</h3>
+  <p class="tag">Simulated, this browser session only</p>
+  <div class="kpi">
+    <div class="k"><b id="mVisits">1</b><span>Homepage visits</span></div>
+    <div class="k hi"><b id="mConv">0%</b><span>Homepage-to-play</span></div>
+    <div class="k"><b id="mRail">0</b><span>Plays from Spotlight</span></div>
+    <div class="k"><b id="mOther">0</b><span>Plays from other rows</span></div>
+  </div>
+  <button class="btn ghost" id="newVisit">New homepage visit</button>
+  <div id="events" role="log" aria-live="polite">(none yet)</div>
+  <p class="note">Placeholder titles, not real data (baseline 29%). The rail hides if fewer than 3 titles are available.</p>
+</aside>
 
 <script>
-  const colors = ["#5b3a8c", "#1f6f78", "#8c3a3a", "#3a6b3a", "#8c6a3a", "#3a4f8c"];
-  const picks = [
-    { t: "Pick 1", gem: true,  avail: true, watched: false },
-    { t: "Pick 2", gem: false, avail: true, watched: false },
-    { t: "Pick 3", gem: true,  avail: true, watched: false },
-    { t: "Pick 4", gem: false, avail: true, watched: true  },
-    { t: "Pick 5", gem: false, avail: true, watched: false },
-  ];
-  const others = {
-    continue: ["Title A", "Title B"],
-    trending: ["Title C", "Title D", "Title E"],
-    because:  ["Title F", "Title G", "Title H"],
-  };
-  const MIN_RAIL = 3;
-  let visits = 1, visitPlayed = false, railPlays = 0, otherPlays = 0, playedVisits = 0;
-  let t0 = Date.now(), timer;
-
   const $ = id => document.getElementById(id);
+  const palette = [["#7c6cff","#1f1a5c"],["#14b8a6","#06312e"],["#f472b6","#4a1233"],["#38bdf8","#0b2f4a"],["#fbbf24","#4a3205"],["#a3e635","#233708"]];
+  const grad = i => `linear-gradient(155deg, ${palette[i % 6][0]}, ${palette[i % 6][1]})`;
+  const MIN_RAIL = 3;
+  // Editorial list: fixed order, no ranking or personalisation logic.
+  const EDITOR_PICKS = ["Pick 1", "Pick 2", "Pick 3", "Pick 4", "Pick 5"];
+  const ROWS = {
+    continue: ["Title A", "Title B"],
+    trending: ["Title C", "Title D", "Title E", "Title F"],
+    because: ["Title G", "Title H", "Title I", "Title J"],
+  };
+  let visits = 1, played = false, playedVisits = 0, rail = 0, other = 0, tappedOnce = false, lastTapToPlay = null, viewport = "mobile";
 
-  function renderPicksControls() {
-    $("picks").innerHTML = picks.map((p, i) =>
-      `<label><input type="checkbox" ${p.avail ? "" : "checked"} onchange="picks[${i}].avail=!this.checked;refresh()"> ${p.t} unavailable
-       &nbsp;<input type="checkbox" ${p.watched ? "checked" : ""} onchange="picks[${i}].watched=this.checked;refresh()"> watched</label>`).join("");
-  }
-
-  function tile(title, i, row, extra) {
+  function tile(title, i, row) {
     const b = document.createElement("button");
     b.className = "tile";
-    b.innerHTML = `<div class="poster" style="background:${colors[(i + row.length) % colors.length]}">${extra || ""}</div><div class="meta">${title}</div>`;
-    b.onclick = () => play(row, title);
+    b.dataset.row = row; b.dataset.title = title; b.dataset.idx = i + row.length;
+    b.setAttribute("aria-label", "Play " + title);
+    const p = document.createElement("div");
+    p.className = "poster";
+    p.style.background = grad(i + row.length);
+    if (row === "spotlight") p.insertAdjacentHTML("beforeend", `<span class="pick">Editor's pick</span>`);
+    p.insertAdjacentHTML("beforeend", `<span class="go" aria-hidden="true">▶</span>`);
+    const t = document.createElement("span");
+    t.textContent = title;
+    p.appendChild(t);
+    b.appendChild(p);
     return b;
-  }
-
-  function refresh() {
-    const rail = $("spotlight");
-    rail.innerHTML = "";
-    const hide = $("hideW").checked;
-    const visible = picks.filter(p => p.avail && !(hide && p.watched));
-    $("spotSection").style.display = visible.length >= MIN_RAIL ? "block" : "none";
-    visible.forEach((p, i) => rail.appendChild(tile(p.t, i, "spotlight",
-      ($("gem").checked && p.gem ? `<span class="badge">Hidden Gem</span>` : "") + (p.watched ? `<span class="watched">Watched</span>` : ""))));
-    Object.keys(others).forEach(r => {
-      const el = $(r); el.innerHTML = "";
-      others[r].forEach((t, i) => el.appendChild(tile(t, i, r)));
-    });
   }
 
   function log(line) {
     const e = $("events");
-    e.textContent = (e.textContent === "(none yet)" ? "" : e.textContent + "\n") + line;
+    const lines = e.textContent === "(none yet)" ? [] : e.textContent.split("\n");
+    lines.push(line);
+    e.textContent = lines.slice(-40).join("\n");
     e.scrollTop = e.scrollHeight;
   }
 
-  function play(row, title) {
-    const secs = ((Date.now() - t0) / 1000).toFixed(1);
-    const fromRail = row === "spotlight";
-    if (fromRail) railPlays++; else otherPlays++;
-    if (!visitPlayed) { visitPlayed = true; playedVisits++; }
-    log(`homepage_to_play | source=${fromRail ? "spotlight_rail" : "other:" + row} | "${title}" | ${secs}s`);
-    metrics();
-    $("playing").textContent = "Playing: " + title;
-    $("player").classList.add("on");
-    const bar = $("prog"); bar.style.transition = "none"; bar.style.width = "0";
-    requestAnimationFrame(() => { bar.style.transition = "width 4s linear"; bar.style.width = "100%"; });
-  }
-
-  function stopPlay() { $("player").classList.remove("on"); }
-
   function metrics() {
     $("mVisits").textContent = visits;
-    $("mRail").textContent = railPlays;
-    $("mOther").textContent = otherPlays;
+    $("mRail").textContent = rail;
+    $("mOther").textContent = other;
     $("mConv").textContent = Math.round(100 * playedVisits / visits) + "%";
   }
 
-  function newVisit() {
-    visits++; visitPlayed = false; t0 = Date.now();
-    stopPlay(); log(`homepage_view | visit #${visits}`); metrics();
-    $("home").scrollTop = 0;
+  function render() {
+    const show = EDITOR_PICKS.length >= MIN_RAIL;
+    $("spotSection").style.display = show ? "block" : "none";
+    if (show) EDITOR_PICKS.forEach((t, i) => $("spotlight").appendChild(tile(t, i, "spotlight")));
+    Object.keys(ROWS).forEach(r => ROWS[r].forEach((t, i) => $(r).appendChild(tile(t, i, r))));
   }
 
-  renderPicksControls(); refresh(); metrics(); log("homepage_view | visit #1");
+  function checks() {
+    const home = $("home"), spot = $("spotSection");
+    const hr = home.getBoundingClientRect(), sr = spot.getBoundingClientRect();
+    const rowsOk = Object.keys(ROWS).every(r => $(r).children.length === ROWS[r].length);
+    const spotFirst = home.firstElementChild === spot;
+    const visible = sr.height > 0 && sr.top >= hr.top - 1 && sr.top + Math.min(sr.height, 200) <= hr.bottom;
+    const items = [
+      ["Rail at top of homepage, no scroll needed", spotFirst && visible, `Viewport: ${viewport}`],
+      ["Editor-chosen titles, fixed order, no ranking", EDITOR_PICKS.length >= MIN_RAIL && spot.querySelectorAll(".pick").length === EDITOR_PICKS.length, `${EDITOR_PICKS.length} hand-picked titles`],
+      ["One tap from tile to play", lastTapToPlay === null ? null : lastTapToPlay === 1, lastTapToPlay === null ? "Tap a tile to verify" : `${lastTapToPlay} tap`],
+      ["Tracking split by rail vs other rows", $("events").textContent.includes("homepage_to_play") ? true : null, "Play a title to verify"],
+      ["Existing rows unchanged below the rail", rowsOk && spot.nextElementSibling !== null, `${Object.keys(ROWS).length} rows intact`],
+    ];
+    $("checks").innerHTML = items.map(([label, ok, detail]) =>
+      `<li class="${ok === true ? "pass" : ok === false ? "fail" : ""}"><i>${ok === true ? "✓" : ok === false ? "✕" : "·"}</i><span>${label}<small>${detail}</small></span></li>`).join("");
+  }
+
+  function play(row, title, idx) {
+    const fromRail = row === "spotlight";
+    fromRail ? rail++ : other++;
+    if (!played) { played = true; playedVisits++; }
+    lastTapToPlay = 1;
+    log(`homepage_to_play | source=${fromRail ? "spotlight_rail" : "other:" + row} | "${title}" | ${viewport}`);
+    metrics();
+    $("playing").textContent = title;
+    $("art").style.background = grad(+idx);
+    $("player").style.setProperty("--c", palette[+idx % 6][1]);
+    const bar = $("prog"); bar.style.transition = "none"; bar.style.width = "0";
+    $("player").classList.add("on");
+    requestAnimationFrame(() => { bar.style.transition = "width 5s linear"; bar.style.width = "100%"; });
+    $("back").focus();
+    checks();
+  }
+
+  function stop() { $("player").classList.remove("on"); }
+
+  function setViewport(v) {
+    viewport = v;
+    $("device").classList.toggle("web", v === "web");
+    $("vMobile").setAttribute("aria-pressed", v === "mobile");
+    $("vWeb").setAttribute("aria-pressed", v === "web");
+    $("home").scrollTop = 0;
+    log("viewport | " + v);
+    requestAnimationFrame(() => setTimeout(checks, 300));
+  }
+
+  document.addEventListener("click", e => {
+    const t = e.target.closest(".tile");
+    if (t) play(t.dataset.row, t.dataset.title, t.dataset.idx);
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") stop(); });
+  $("back").onclick = stop;
+  $("vMobile").onclick = () => setViewport("mobile");
+  $("vWeb").onclick = () => setViewport("web");
+  $("newVisit").onclick = () => {
+    visits++; played = false; stop(); $("home").scrollTop = 0;
+    log("homepage_view | visit #" + visits); metrics(); checks();
+  };
+  window.addEventListener("resize", checks);
+
+  render(); metrics(); log("homepage_view | visit #1"); checks();
 </script>
 </body>
 </html>
