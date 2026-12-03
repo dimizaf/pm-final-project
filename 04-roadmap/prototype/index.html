@@ -155,8 +155,10 @@
 
   // Silent tracking: events go to the console and window.events, split by rail vs other rows.
   window.events = [];
+  // A/B per the GTM plan: ?variant=holdout keeps the current homepage (no rail); default is treatment.
+  const VARIANT = new URLSearchParams(location.search).get("variant") === "holdout" ? "holdout" : "treatment";
   function track(name, props) {
-    const ev = { name, ...props, t: new Date().toISOString() };
+    const ev = { name, variant: VARIANT, ...props, t: new Date().toISOString() };
     window.events.push(ev);
     console.log("[track]", ev);
   }
@@ -185,9 +187,14 @@
   }
 
   function render() {
-    const show = EDITOR_PICKS.length >= MIN_RAIL;
+    const show = VARIANT === "treatment" && EDITOR_PICKS.length >= MIN_RAIL;
     $("spotSection").style.display = show ? "block" : "none";
-    if (show) EDITOR_PICKS.forEach((t, i) => $("spotlight").appendChild(tile(t, i, "spotlight")));
+    if (show) {
+      EDITOR_PICKS.forEach((t, i) => $("spotlight").appendChild(tile(t, i, "spotlight")));
+      track("rail_impression", { titles: EDITOR_PICKS.length, hidden_gems: HIDDEN_GEMS.size, viewport: viewport() });
+    } else if (VARIANT === "treatment") {
+      track("rail_hidden", { reason: "fewer_than_" + MIN_RAIL + "_titles" });
+    }
     Object.keys(ROWS).forEach(r => ROWS[r].forEach((t, i) => $(r).appendChild(tile(t, i, r))));
   }
 
