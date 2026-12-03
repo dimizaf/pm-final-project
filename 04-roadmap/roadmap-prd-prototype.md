@@ -4,7 +4,7 @@
 
 ## Strategic anchors
 - **Persona:** A heavy viewer who opens StreamLine to pick something for tonight (UXR-01), who wants something genuinely worth their evening quickly.
-- **Primary metric:** Homepage-to-play conversion (% of homepage visitors who start playing a title), baseline 29%, target [X%, to be set].
+- **Primary metric:** Homepage-to-play conversion (% of homepage visitors who start playing a title), baseline 29%, target 32% (+3 points).
 - **Moment of misery:** Thousands of titles with nothing signalling what is worth their time, so they scroll for ~20 minutes, watch nothing and give up (UXR-01); 3 of 6 focus-group participants report anxiety about choice (UXR-09, 10, 12).
 - **Guardrail:** Power User sessions (4.8/week) and $14.20 LTV; mobile DAU (1.49M).
 

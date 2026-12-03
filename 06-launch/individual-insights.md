@@ -8,7 +8,7 @@
 
 _The biggest technical or strategic challenge you faced while developing your product concept._
 
-The hardest part was staying honest about the evidence. The research sample was small (UXR-01, 04, 09, 10, 12), the metrics were correlational, and the funnel could not isolate choice overload as the cause. It was tempting to write a confident target, so I left the target X% as "to be set" instead of inventing one.
+The hardest part was staying honest about the evidence. The research sample was small (UXR-01, 04, 09, 10, 12), the metrics were correlational, and the funnel could not isolate choice overload as the cause. It was tempting to write a confident target, so I set the 32% target (+3 points) as a proposed threshold to confirm with a power calculation, not as a result.
 
 The second challenge was scope. The backlog had ten ideas, including two Sales asks (Watch Party, Offline Download), but the team is 2 engineers and 1 designer on a 3-week sprint. Scoring Value against Effort forced me to say no: A1 and A3 now, A2 next, and A8, A9 and A10 cut. In the prototype, I also had to keep the rail visible at the top, because a hero banner above it broke one of the PRD Must-haves.
 

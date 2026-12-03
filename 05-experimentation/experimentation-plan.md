@@ -8,17 +8,17 @@
 
 _A high-level validation strategy to test your hypothesis before full-scale development._
 
-Before building anything beyond the MVP, run a staged A/B test of the Spotlight Curated Rail (A1) with Hidden Gem badges (A3) against the current homepage. The test uses a holdout group, and the guardrails are watched throughout. Because the research sample was small and the metrics are correlational, the experiment is what shows whether the rail causes more homepage visitors to start playing. Numbers that we have no evidence for are marked "to be set".
+Before building anything beyond the MVP, run a staged A/B test of the Spotlight Curated Rail (A1) with Hidden Gem badges (A3) against the current homepage. The test uses a holdout group, and the guardrails are watched throughout. Because the research sample was small and the metrics are correlational, the experiment is what shows whether the rail causes more homepage visitors to start playing. The thresholds below are my proposed decisions as the PM, not measured results.
 
 ## What you're testing
 
 | Element | Detail |
 |---|---|
 | Hypothesis under test | If we show an editor-curated rail at the top of the homepage on web and mobile, more homepage visitors will start playing a title, because it removes the choice overload that makes them scroll for ~20 minutes and give up (UXR-01, 09, 10, 12). |
-| Experiment design (A/B, etc.) | A/B test with a holdout. Treatment: the Spotlight rail with 3 or more editor-picked titles (hidden if fewer than 3), plus Hidden Gem badges. Control: the current homepage, unchanged. Users are randomly assigned and exposure grows in stages (internal, small share, larger share). The shares, sample size and minimum detectable lift are to be set with analytics. The prototype supports this through `?variant=holdout`. |
-| Primary metric | Homepage-to-play conversion (% of homepage visitors who start playing a title). Baseline 29%, target X% to be set. |
+| Experiment design (A/B, etc.) | A/B test with a holdout. Treatment: the Spotlight rail with 3 or more editor-picked titles (hidden if fewer than 3), plus Hidden Gem badges. Control: the current homepage, unchanged. Users are randomly assigned and exposure grows in stages (internal, small share, larger share). Exposure: internal team, then 5%, then 25%, then a 50/50 split. A 10% holdout stays on the current homepage after full rollout. The 3-point minimum lift and the sample size should be confirmed with a power calculation. Rail size is 6 titles, refreshed weekly by the editorial lead. The prototype supports this through `?variant=holdout`. |
+| Primary metric | Homepage-to-play conversion (% of homepage visitors who start playing a title). Baseline 29%, target 32% (+3 points). |
 | Guardrail metric | Power User sessions per week (4.8), LTV ($14.20) and mobile DAU (1.49M). None may decline vs the holdout. Month 1 retention is a watch metric (Spotlight cohorts 74-79% vs Full-Library 63-68%). Trust check: share of Hidden Gem plays reaching 30+ minutes, against the 38% baseline for all starters. |
-| Decision rule (ship / kill / pivot) | **Ship** if homepage-to-play beats the holdout by the agreed lift (to be set) and no guardrail declines. **Pivot** if conversion rises but the 30+ minute trust check or a guardrail drops (the rail may be getting clicks but not good picks); revisit the picks, the Hidden Gem rule, or A2 labels. **Kill** if there is no lift after one full cohort reaches Month 1. |
+| Decision rule (ship / kill / pivot) | **Ship** if homepage-to-play beats the holdout by at least 3 points (29% to 32%) and no guardrail declines. **Pivot** if conversion rises but the 30+ minute trust check or a guardrail drops (the rail may be getting clicks but not good picks); revisit the picks, the Hidden Gem rule, or A2 labels. **Kill** if there is no lift after one full cohort reaches Month 1. |
 
 ## Findings & decision _(after running it)_
 

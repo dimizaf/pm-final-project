@@ -6,12 +6,12 @@
 
 ## Finalized product hypothesis
 
-> Based on the 20-minute scroll in UXR-01 and a 29% homepage-to-play conversion, I believe that curating the catalog for heavy viewers who feel overwhelmed choosing will result in viewers picking and playing a title faster, as measured by a [X%] increase in homepage-to-play conversion. I will protect Power User sessions (4.8/week), LTV ($14.20) and mobile DAU (1.49M) and make a go/no-go decision after one full cohort reaches Month 1.
+> Based on the 20-minute scroll in UXR-01 and a 29% homepage-to-play conversion, I believe that curating the catalog for heavy viewers who feel overwhelmed choosing will result in viewers picking and playing a title faster, as measured by a 3-point increase (29% to 32%) in homepage-to-play conversion. I will protect Power User sessions (4.8/week), LTV ($14.20) and mobile DAU (1.49M) and make a go/no-go decision after one full cohort reaches Month 1.
 
 ## Success metrics
 
 | Metric | Type | Target | Why it matters |
 |---|---|---|---|
-| Homepage-to-play conversion (% of homepage visitors who start playing a title) | North-star / leading indicator | 29% baseline → [X%], set once the baseline period is agreed | Shows whether curation helps viewers choose instead of scrolling and giving up |
+| Homepage-to-play conversion (% of homepage visitors who start playing a title) | North-star / leading indicator | 29% baseline → 32% (+3 points, proposed; confirm with a power calculation) | Shows whether curation helps viewers choose instead of scrolling and giving up |
 | Month 1 retention | Supporting | Spotlight cohorts 74-79% vs Full-Library 63-68% | Month 0→1 is the largest leak in every cohort |
 | Power User sessions/week and monthly LTV; mobile DAU | Guardrail | Must not drop below 4.8 sessions/week, $14.20 LTV, 1.49M DAU | Curation must not harm the existing base |
